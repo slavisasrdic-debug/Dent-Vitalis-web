@@ -44,9 +44,10 @@ prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
 Jedna osoba ili agent vodi cijeli zahvat. Mjesto za ZIP je File Manager →
 `/home2/dentvita/releases/<revizija>/`. Raspakiraj ga u privatnoj mapi
 te primijeni README iz paketa. Git Version Control trenutačno nema povezan
-repozitorij i cPanel prikazuje ograničenje pristupa ljusci. Za statične ZIP
-nadogradnje pripremljen je [postupak kroz Web Disk i Cron Jobs](cpanel-zip-deploy.md).
-Primijeni ga nakon uspješne probne provjere u cPanelu.
+repozitorij i cPanel prikazuje ograničenje pristupa ljusci. Odabrani sljedeći
+postupak je [Update from Remote → Deploy HEAD Commit](cpanel-git-deploy.md).
+Prvo treba potvrditi probnu objavu na tom računu. Zasebni
+[ZIP postupak](cpanel-zip-deploy.md) dokumentira ranije pripremljenu mogućnost.
 
 1. Utvrdi aktivnu verziju, pročitaj README i manifest te evidentiraj pune
    putanje planiranih izmjena. Izradi i provjeri privatnu sigurnosnu kopiju
