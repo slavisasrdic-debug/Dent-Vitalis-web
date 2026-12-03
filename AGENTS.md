@@ -7,7 +7,8 @@ Za svaki zadatak obvezno pročitati i primjenjivati [pravila učinkovitog rada u
 ## Kriterij završetka
 
 - Krenuti od toga što posjetitelj treba moći napraviti na webu. Za zahvat provjeriti relevantan korisnički tok, a nakon objave ponoviti ga na javnoj domeni. Za promjene obrasca ili objave provjeriti stvarnu naslovnicu i kontaktni obrazac do slanja, uključujući `/form-tokens`, prema runbooku.
-- U predaji navesti okruženje i stvarni rezultat. Ako provjera zapne na zaštiti ili nedostupnom pristupu, pokušati drugi odobreni pristup i evidentirati preostalo kao nepotvrđeno. Uspjeh objave potvrditi tek nakon uspješne javne provjere.
+- Blokadu koja utječe na ishod odmah javiti korisniku. Navesti što je zapelo, konkretan razlog potkrijepljen dokazom, učinak i što točno omogućuje nastavak. Iskoristiti dostupne odobrene načine oporavka i dovršiti neovisne dijelove posla.
+- U predaji navesti stvarni status svakog traženog ishoda, okruženje i dokaz. Ako nešto ostaje otvoreno, navesti razlog i tko može ukloniti blokadu. Uspjeh objave potvrditi tek nakon uspješne javne provjere.
 - Kod čišćenja dokumentacije jasno označiti važeći postupak i datirati povijesne zapise. Upute trebaju voditi do provjere stvarnog ishoda i sačuvati dokaze o incidentima.
 
 ## Projektna ograničenja

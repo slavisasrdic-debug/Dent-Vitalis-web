@@ -63,16 +63,12 @@ Work efficiently and minimize unnecessary model, tool, browser, and repository u
 - For database changes, inspect only the relevant schema, queries, models, and migrations unless wider dependencies are indicated.
 - Preserve existing architecture and conventions unless there is a concrete reason to change them.
 
-## 8. OUTPUT
+## 8. Status, blokade i predaja
 
-- Keep progress commentary concise.
-- Do not produce long explanations of routine changes unless requested.
-- Prefer doing the work over narrating every step.
-- At completion, briefly state:
-  - what changed,
-  - what was verified,
-  - any unresolved issue or risk.
-- Do not repeat information already given.
+- Status navoditi po ishodu koji je korisnik tražio. **Završeno** znači da je ishod ostvaren i provjeren u traženom okruženju. **Blokirano** znači da ga potvrđena prepreka onemogućuje. **Nepotvrđeno** znači da još nedostaje dokaz. Ako ishod tek čeka provedbu ili zakazano izvršavanje, navesti da je na čekanju.
+- Čim prepreka utječe na završetak, javiti što je konkretno zapelo, što dokaz potvrđuje o uzroku i kakva je posljedica za korisnika. Ako je uzrok nepoznat, navesti koji podatak još nedostaje. Poruka poput „GitHub je odbio” sama po sebi ostavlja otvorenim i razlog i ishod.
+- Iskoristiti raspoložive odobrene načine za rješavanje prepreke i nastaviti neovisne dijelove. Kad daljnji rad traži ovlast ili odluku, navesti čija je, zašto je potrebna i što ona omogućuje. Korisniku prepustiti samo zahvat koji stvarno zahtijeva njegov pristup ili odluku.
+- U završnoj poruci ponoviti status svih traženih ishoda s dokazom, razlogom svake otvorene stavke i uvjetom za nastavak. Korisnik mora moći razumjeti predaju bez čitanja međuporuka. Jasno razlikovati provjeru u razvoju, stanje na GitHubu, objavu na javnom webu i potvrdu dostave. Kod nadzora navesti stvarni status provjere, rasporeda i dostave alarma ili izvještaja.
 
 ## 9. SCOPE CONTROL
 
