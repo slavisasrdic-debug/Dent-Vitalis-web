@@ -30,6 +30,7 @@ Ove povezane datoteke dio su obveznih projektnih uputa, ne opcionalna dokumentac
 | Hrvatski sadržaj i hrvatske putanje                                                  | Dodatno `docs/croatian-content-intake.md` — potvrđeni izvor, izuzeća i status odluka                 |
 | Problem s portom, lifecycle automatizacija ili Dev Container                         | `docs/rules/preview.md`                                                                              |
 | Git/LFS, backup ili obnova                                                           | `docs/source-versioning-proposal.md` — primijenjena odluka ima prednost pred arhiviranim prijedlogom |
+| Produkcijska objava, obnova backenda ili čišćenje na cPanelu                         | Aktualni status i pravila održavanja na vrhu `docs/cpanel-migration-runbook.md`                      |
 
 ## Brz i ponovljiv rad
 

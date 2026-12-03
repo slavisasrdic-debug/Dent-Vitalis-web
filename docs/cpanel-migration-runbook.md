@@ -1,6 +1,64 @@
 # cPanel release runbook
 
-## Važeća procedura — ažurirano 4. listopada 2026.
+## Aktivni status i pravila održavanja — 3. prosinca 2026.
+
+Aktivna statična revizija je `20261125-hr-base-prices-v29`. Ovaj odjeljak
+ima prednost pri održavanju i utvrđivanju statusa. Niže navedeni koraci obnove,
+testovi i verzije opisuju ranije zahvate.
+
+### Obnova kontaktnog obrasca 2. prosinca 2026.
+
+Prema primopredaji, javni `GET /form-tokens` vraćao je 404 uz ispravne
+statične stranice. U cPanelu su nedostajali
+`/home2/dentvita/public_html/index.php` i privatni
+`/home2/dentvita/application/`. Aktivno PHP pravilo u `.htaccess` bilo je
+prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
+
+- Izvor je `dentvitalis-full-files-20261001.zip` u privatnoj mapi
+  `/home2/dentvita/backups/pre-migration-20261001/`. Privremena ekstrakcija je
+  `/home2/dentvita/backups/pre-migration-20261001/restore-temp/`.
+- Vraćeni su privatni `application/` i originalni javni `index.php`.
+  Iz paketa `/home2/dentvita/releases/20261001-private-backend-delivery-v1/`
+  vraćeni su `form-tokens.phtml` i `form-request-guard.php` u
+  `/home2/dentvita/application/view/template/`. Vlasnik je potvrdio da
+  `send.phtml` učitava guard. Statične datoteke i `.htaccess` zadržani su.
+- Vlasnik je oko 14:55 poslao jedan testni upit bez privitka i dobio stranicu
+  „Hvala”. Potvrda dostave tog upita u službeni inbox i u CRM ostaje otvorena,
+  zasebno za svako odredište. Ako upit nedostaje, prvo istražiti taj kanal.
+- Neovisni javni GET-ovi 3. prosinca oko 09:02 UTC potvrdili su naslovnicu,
+  V29 manifest, `/hr/kontakt` i `/send` s HTTP 200. `/form-tokens` vraća
+  HTTP 200, oba neprazna JSON polja i `no-store`. `/gct` vraća 200 i
+  podudara se s GCT-om u istoj sesiji. U evidenciji su samo ishodi provjera.
+- Provjera javnog obrasca prije slanja 3. prosinca prošla je u svih pet
+  jezika na desktopu, te na hrvatskom u inline i popup prikazu na 390 px.
+  Potvrđeni su unos, obvezna privola, validacija e-maila, odabir PDF-a i
+  odbijanje nepodržane i prevelike datoteke. Gumb je aktivan uz valjane
+  podatke. HTTP POST nije pokrenut. Vlasnik navodi da upiti rade, a zasebna
+  potvrda inboxa i CRM-a za upit od 2. prosinca još nije zaprimljena.
+- Nakon potvrde oba odredišta ukloniti samo gore navedeni
+  `restore-temp/`. Sačuvati originalni ZIP, aktivni `application/` i
+  `public_html/index.php`. Uklanjanje privremene mape još nije izvršeno.
+
+### Objava i čišćenje na cPanelu
+
+1. Utvrdi aktivnu verziju, pročitaj README i manifest te evidentiraj pune
+   putanje planiranih izmjena. Izradi i provjeri privatnu sigurnosnu kopiju
+   zahvaćenih datoteka te provjeri da postoji aktualna kopija PHP backenda.
+   Tajne konfiguracije, tokene, kolačiće i podatke pacijenata čuvaj izvan Gita.
+2. Kod parcijalne objave zamijeni samo datoteke iz manifesta. Postavi manifest
+   posljednji. Sačuvaj `/home2/dentvita/public_html/index.php`, aktivni
+   `.htaccess` i cijeli `/home2/dentvita/application/` osim kada su izričito
+   predmet zahvata. Kod čišćenja koristi pune putanje. Opseg čišćenja bloga
+   je `/home2/dentvita/public_html/blog/`.
+3. Prije i poslije zahvata provjeri stvarnu naslovnicu i `GET /form-tokens`.
+   Kriterij je HTTP 200, JSON s oba neprazna tokena i `Cache-Control` s
+   `no-store`. Ako provjera padne prije objave, prvo utvrdi razlog. Ako padne
+   nakon objave, iz backupa vrati datoteke tog zahvata i ponovi provjeru.
+   Nakon izmjene backenda potvrdi dostavu testnog upita u inbox i CRM zasebno.
+4. Zabilježi vrijeme, reviziju, točne izmijenjene putanje, lokaciju backupa
+   i rezultate provjera.
+
+## Povijest postupka od 4. listopada 2026.
 
 Ovo je jedina operativna procedura. Dokazi i statusi čuvaju se u
 [data/migration-readiness.json](../data/migration-readiness.json), posebno

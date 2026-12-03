@@ -1,5 +1,12 @@
 # Handoff — aktualni status i povijest
 
+## Produkcija V29 i obnova obrasca 2. prosinca 2026.
+
+Javni manifest 3. prosinca potvrđuje V29. Nakon vraćanja PHP backenda javni
+GET-ovi za naslovnicu, kontakt, `/send`, `/form-tokens` i `/gct` prolaze.
+Primopredaja, kriteriji održavanja i preostale provjere dostave su u
+[cPanel runbooku](cpanel-migration-runbook.md#aktivni-status-i-pravila-održavanja--3-prosinca-2026).
+
 ## V26 javna provjera widgeta i namjerni scroll 20. listopada 2026.
 
 cPanel agent prijavio je instalirani V26 i 142/142 produkcijskih/backup hashova.
