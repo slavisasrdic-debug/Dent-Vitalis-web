@@ -107,7 +107,9 @@ i datoteka backenda napravi u cPanelu po manifestu paketa.
 ### Dnevni izvještaj s GitHuba
 
 Workflow **DentVitalis production checks** zakazan je svaki dan u 08:15 po
-vremenu u Rijeci. Provjerava HTTPS naslovnicu, reviziju, kontaktnih pet
+vremenu u Rijeci. Pokreće se i nakon izmjene samog monitora na grani
+`main`, kako bi se provjerilo njegovo izvršavanje iz GitHub Actionsa.
+Provjerava HTTPS naslovnicu, reviziju, kontaktnih pet
 jezika, sesiju obrasca, `/send` preko GET-a, robots, sitemap, XML cjenik
 i popunjavanje hrvatskog obrasca na desktopu i u mobilnom popupu. Test
 staje prije gumba „Pošalji”. Inbox i CRM zasebno se provjeravaju pri

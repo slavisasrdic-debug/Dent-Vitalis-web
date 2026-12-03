@@ -1,6 +1,12 @@
 name: DentVitalis production checks
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/monitor-live-site.yml'
+      - 'scripts/check-live-site.mjs'
+      - 'scripts/probe-live-contact.mjs'
   schedule:
     - cron: '15 8 * * *'
       timezone: Europe/Zagreb
@@ -51,7 +57,10 @@ jobs:
           node scripts/check-live-site.mjs "${options[@]}"
   email:
     needs: checks
-    if: always() && github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && vars.MONITOR_MAIL_ENABLED == 'true') || inputs.send_email)
+    if: >-
+      always() && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'schedule' && vars.MONITOR_MAIL_ENABLED == 'true') ||
+      (github.event_name == 'workflow_dispatch' && inputs.send_email))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     environment: dentvitalis-monitor-mail
