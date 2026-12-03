@@ -19,28 +19,39 @@ Information** sprema odabir grane i naziv repozitorija.
 
 ## Jednokratno postavljanje i prihvat gumba
 
-1. U **Git Version Control → Create** koristi **Clone a Repository** s
-   URL-om `https://github.com/slavisasrdic-debug/Dent-Vitalis-web.git`.
-   U polje **Repository Path** upiši `repositories/dentvitalis-pull` nakon
-   zadanog prefiksa `/home2/dentvita/`. Kao naziv upiši
-   **DentVitalis Pull Deploy**. Zadrži postojeći probni repozitorij.
-   Na commitu `c0df86c` checkout s LFS pokazivačima zauzima oko 150 MiB
-   plus Git metapodaci. Ako Git na hostingu i preuzima LFS datoteke,
-   računaj oko 1,7 GiB za checkout, Git i LFS cache. Prije kloniranja
-   potvrdi slobodni prostor prema ponašanju Gita na tom hostingu.
-   [cPanelov postupak za Pull Deployment](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-set-up-deployment/#set-up-pull-deployment)
-2. Otvori **Manage → Pull or Deploy** na novom repozitoriju. Agent pripremi
-   novi probni commit. Klikni **Update from Remote** i zabilježi očekivani
-   **HEAD Commit** na `main`.
+1. Ako **Update from Remote** i dalje nedostaje, ponovno registriraj
+   postojeću privatnu Git mapu. U **Git Version Control** odaberi **Remove**
+   samo za redak **DentVitalis Git Deploy** na
+   `/home2/dentvita/repositories/dentvitalis-deploy`. cPanel uklanja
+   stavku iz svog popisa i zadržava mapu s Git podacima.
+   Zatim odaberi **Create**, ostavi **Clone a Repository** isključeno i
+   upiši `repositories/dentvitalis-deploy` nakon zadanog prefiksa
+   `/home2/dentvita/`. Naziv je **DentVitalis Git Deploy**.
+   [cPanelova uputa za registraciju postojeće mape](https://docs.cpanel.net/cpanel/files/git-version-control/#create-a-repository).
+2. Otvori **Manage → Pull or Deploy**, potvrdi da **Remote URL** pokazuje
+   na `https://github.com/slavisasrdic-debug/Dent-Vitalis-web.git` i klikni
+   **Update from Remote**. Usporedi **HEAD Commit** na `main` s odobrenim
+   probnim commitom. Ako gumb i dalje nedostaje, zabilježi prikaz kartice i
+   zaustavi probu prije objave.
 3. Klikni **Deploy HEAD Commit**. Uspješna proba traži odgovarajući
    **Last Deployed SHA** i svjež zapis `PROBA OK` s istim Git SHA-om u
    `/home2/dentvita/releases/git-deploy-probe/rezultat.txt`. Probni commit
    priprema samo privatnu potvrdu. Javni manifest i produkcijske stranice
    zadržavaju aktivnu reviziju.
 
-Do potvrde na cPanelu prihvat je otvoren. Provjeri i da cPanel iz svog
-okruženja može dohvatiti javnu naslovnicu i PHP rute. Nakon ove jednokratne
-provjere za svako izdanje koristi se ista kartica **Pull or Deploy**.
+Na razvojnom računalu ista parcijalna Git konfiguracija povukla je s
+GitHuba `cad970c → 6053be6` i upisala privatnu potvrdu. Kopija je zauzela
+0,9 MiB. Prihvat na cPanelu traži dokaz iz koraka 2 i 3.
+
+Ako je potrebna nova kopija kroz **Clone a Repository**, na commitu
+`c0df86c` puni checkout s LFS pokazivačima zauzima oko 150 MiB plus Git
+metapodaci. Ako hosting i preuzima LFS datoteke, računaj oko 1,7 GiB za
+checkout, Git i LFS cache. Najprije potvrdi raspoloživu kvotu.
+[cPanelov postupak za Pull Deployment](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-set-up-deployment/#set-up-pull-deployment).
+
+Provjeri i da cPanel iz svog okruženja može dohvatiti javnu naslovnicu i
+PHP rute. Nakon jednokratne provjere za svako izdanje koristi se ista
+kartica **Pull or Deploy**.
 
 ## Priprema produkcijskog Git izdanja
 
