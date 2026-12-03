@@ -1,35 +1,48 @@
 # DentVitalis — Update i Deploy u cPanelu
 
-Objava ide iz GitHuba kroz **Git Version Control → Manage → Pull or Deploy**.
-Upravljanje ostaje u cPanelu. Trenutačna `.cpanel.yml` izvršava samo probu.
-Zapisuje privatni rezultat u
-`/home2/dentvita/releases/git-deploy-probe/rezultat.txt`.
+Ciljani postupak koristi postojeći GitHub repozitorij
+[Dent-Vitalis-web](https://github.com/slavisasrdic-debug/Dent-Vitalis-web),
+granu `main` i **Git Version Control → Manage → Pull or Deploy**. Izdanje
+se prvo preuzima klikom na **Update from Remote**, a zatim objavljuje klikom
+na **Deploy HEAD Commit**.
 
-## Jednokratno postavljanje
+## Zapis postavljanja — 3. prosinca 2026.
 
-1. U **Git Version Control** klikni **Create**. Isključi **Clone a Repository**.
-   U **Repository Path** upiši `repositories/dentvitalis-deploy` i u
-   **Repository Name** upiši `DentVitalis Deploy`. Klikni **Create**.
-2. U **Advanced → Cron Jobs** odaberi **Once Per Minute** i zalijepi jednokratnu
-   naredbu iz primopredaje u **Command**. Ona pokreće
-   [skriptu povezivanja](../deploy/cpanel/prepare-checkout.sh) iz navedene
-   GitHub revizije. Skripta povezuje prazan repozitorij s GitHubom, prati
-   `main` i preuzima samo datoteke potrebne za cPanel. Račun mora moći
-   dohvatiti javni GitHub HTTPS i pokrenuti Git iz Cron Joba.
-3. Vrati se u **Git Version Control → DentVitalis Deploy → Manage**. Kada se
-   prikaže **Remote URL** za `Dent-Vitalis-web.git` i **HEAD Commit**, ukloni
-   taj jednokratni Cron Job. Ako se commit izostavi, rezultat postavljanja
-   potraži u privatnoj datoteci
-   `/home2/dentvita/releases/git-checkout-setup.txt`.
-4. U **Pull or Deploy** klikni **Update from Remote**, zatim
-   **Deploy HEAD Commit**. Prihvat je uspješna poruka cPanela i svjež zapis
-   `PROBA OK` s UTC vremenom u privatnoj datoteci potvrde. Ako cPanel onemogući
-   karticu ili gumbe, zabilježi njegovu poruku. Dostupnost ovisi o mogućnostima
-   ovog računa.
+- **DentVitalis Git Deploy** registriran je u cPanelu u privatnoj mapi
+  `/home2/dentvita/repositories/dentvitalis-deploy`.
+- Jednokratni Cron Job i [skripta povezivanja](../deploy/cpanel/prepare-checkout.sh)
+  dovukli su probni commit `cad970c9530445b2fc3f60c90a518c0a41d2ab1b` iz
+  GitHuba. cPanel je prikazao očekivani **HEAD Commit** na grani `main`.
+- **Deploy HEAD Commit** potvrđen je zapisom **Last Deployed SHA** s tim
+  commitom na dostavljenoj snimci cPanela. Probne upute obuhvaćaju samo
+  privatnu potvrdu `/home2/dentvita/releases/git-deploy-probe/rezultat.txt`.
+  Sadržaj potvrde nije zasebno pregledan.
+- **Update from Remote** nije prikazan na kartici **Pull or Deploy**. Prvi
+  dohvat kroz Cron Job potvrđuje pristup GitHubu, a dohvat kroz cPanelov
+  gumb ostaje otvoren. Postupak u dva klika još nije prihvaćen za produkciju.
+
+## Prihvat postupka u dva klika
+
+Dokumentirani postupak u cPanelu registrira postojeći GitHub izvor kroz
+**Clone a Repository**. Probu tog postupka izvesti u zasebnoj privatnoj
+mapi. Prije punog kloniranja provjeriti slobodan prostor i hoće li hosting
+preuzimati Git LFS sadržaj. Samo redovne datoteke u radnoj kopiji zauzimaju
+oko 150 MiB izvan Git metapodataka, a LFS sadržaj je znatno veći.
+
+Prihvat zabilježiti kada vrijedi oboje:
+
+1. **Update from Remote** preuzeo je novi, unaprijed poznat probni commit s
+   GitHuba, a cPanel ga prikazuje kao **HEAD Commit**.
+2. **Deploy HEAD Commit** prikazuje isti **Last Deployed SHA**, uz svjež
+   `PROBA OK` u privatnoj datoteci potvrde.
+
+U zapis unijeti datum, GitHub izvor, granu, putanju cPanel repozitorija,
+SHA probnog commita i rezultat oba koraka. Produkcijsko izdanje dobiva
+zaseban zapis i provjere iz runbooka.
 
 ## Iduća objava
 
-Nakon uspješne probe buduće izdanje mora uključiti pregledane upute za objavu
+Nakon prihvata oba koraka buduće izdanje mora uključiti pregledane upute za objavu
 u `.cpanel.yml`. Na cPanelu se zatim svaki put koristi **Update from Remote
 → Deploy HEAD Commit**. Prije produkcijske objave primijeni
 [pravila održavanja i javne provjere](cpanel-migration-runbook.md#objava-i-čišćenje-na-cpanelu).

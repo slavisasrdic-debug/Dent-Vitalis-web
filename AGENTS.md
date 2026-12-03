@@ -32,6 +32,8 @@ Ove povezane datoteke dio su obveznih projektnih uputa, ne opcionalna dokumentac
 | Git/LFS, backup ili obnova                                                           | `docs/source-versioning-proposal.md` — primijenjena odluka ima prednost pred arhiviranim prijedlogom |
 | Produkcijska objava, obnova backenda ili čišćenje na cPanelu                         | Aktualni status i pravila održavanja na vrhu `docs/cpanel-migration-runbook.md`                      |
 
+Za Git objavu kroz cPanel dodatno pročitati [zapis postavljanja i uvjete prihvata](docs/cpanel-git-deploy.md).
+
 ## Brz i ponovljiv rad
 
 - Ne ponavljati završeni prihvat niti čitati velike exporte/izvještaje od početka. Prvo provjeriti status, ciljane datoteke i postojeći sažetak; puni snapshot čitati samo za konkretan nedostajući dokaz.
