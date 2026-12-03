@@ -159,6 +159,18 @@ GitHubov raspored može kasniti. U javnom repozitoriju GitHub može isključiti
 raspored nakon 60 dana bez aktivnosti. U tom slučaju ponovno ga uključi
 u Actions i pošalji probni izvještaj.
 
+#### Evidencija uključivanja 3. prosinca 2026.
+
+- Ručni test s glavnim primateljem u polju **To** i dodatnim primateljem u
+  polju **Cc** uspješno je završio. Prošle su provjere weba i obrazaca, a Gmail
+  je prihvatio novi izvještaj za oba primatelja. [Zapis probnog slanja](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/runs/47195885854).
+- Potvrđeno je `MONITOR_MAIL_ENABLED=true`. Prvo pokretanje po rasporedu je
+  4. prosinca 2026. u 08:15 po vremenu `Europe/Zagreb`. E-mail se šalje
+  nakon izvršenih provjera.
+- Nakon prvog izvršenja u Actions provjeri događaj `schedule` i uspješan
+  korak `email`. Dopuni ovu evidenciju poveznicom na pokretanje te zabilježi
+  primitak u sandučićima kad se potvrdi.
+
 ## Arhiva migracije iz listopada 2026.
 
 Ovdje su sačuvani tadašnji koraci i dokazi za migraciju i obnovu. Za
