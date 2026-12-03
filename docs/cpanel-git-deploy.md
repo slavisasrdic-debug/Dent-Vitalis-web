@@ -24,9 +24,10 @@ Information** sprema odabir grane i naziv repozitorija.
    U polje **Repository Path** upiši `repositories/dentvitalis-pull` nakon
    zadanog prefiksa `/home2/dentvita/`. Kao naziv upiši
    **DentVitalis Pull Deploy**. Zadrži postojeći probni repozitorij.
-   Puni checkout trenutačno zauzima približno 150 MiB izvan Git metapodataka,
-   uz dodatni prostor ako hosting dohvaća binarne LFS datoteke. Provjeri
-   raspoloživu kvotu i ponašanje LFS-a prije punog kloniranja.
+   Na commitu `c0df86c` checkout s LFS pokazivačima zauzima oko 150 MiB
+   plus Git metapodaci. Ako Git na hostingu i preuzima LFS datoteke,
+   računaj oko 1,7 GiB za checkout, Git i LFS cache. Prije kloniranja
+   potvrdi slobodni prostor prema ponašanju Gita na tom hostingu.
    [cPanelov postupak za Pull Deployment](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-set-up-deployment/#set-up-pull-deployment)
 2. Otvori **Manage → Pull or Deploy** na novom repozitoriju. Agent pripremi
    novi probni commit. Klikni **Update from Remote** i zabilježi očekivani
