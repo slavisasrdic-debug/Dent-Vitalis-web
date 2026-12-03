@@ -96,6 +96,29 @@ test('the reported incident fails despite a working homepage when form-tokens re
   assert.equal(result.status, 'PAD');
 });
 
+test('quick inspection checks only the homepage and PHP form routes', async () => {
+  const { fetchPage, calls } = fixture();
+  const result = await inspectSite({ fetchPage, quick: true });
+  assert.equal(result.status, 'OK');
+  assert.deepEqual(calls.map(({ path }) => path).sort(), [
+    '/',
+    '/form-tokens',
+    '/gct',
+    '/send',
+  ]);
+  assert.match(formatReport(result, false), /brza provjera — OK/);
+  const blocked = fixture({
+    '/form-tokens': () => new Response('', { status: 404 }),
+  });
+  const failure = await inspectSite({
+    fetchPage: blocked.fetchPage,
+    quick: true,
+  });
+  assert.equal(failure.checks.find((check) => check.path === '/').status, 'OK');
+  assert.equal(failure.status, 'PAD');
+  assert.match(formatReport(failure, false), /HTTP 404/);
+});
+
 test('a 200 bot challenge produces an unconfirmed result, not a healthy check', async () => {
   const { fetchPage } = fixture({
     '/form-tokens': () => new Response('<title>One moment, please...</title>'),

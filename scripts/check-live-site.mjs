@@ -44,6 +44,7 @@ export async function inspectSite({
   browserCheck,
   expectedRevision,
   paths = [],
+  quick = false,
 } = {}) {
   const started = new Date();
   const cookies = new Map();
@@ -115,7 +116,7 @@ export async function inspectSite({
   }
 
   let revision;
-  const checks = await Promise.all([
+  const pending = [
     report('Naslovnica i HTTPS', '/', async () => {
       const body = await html('/');
       ensure(
@@ -124,33 +125,6 @@ export async function inspectSite({
       );
       return 'HTTP 200 i sadržaj DentVitalisa.';
     }),
-    report('Aktivna revizija', '/release-manifest.json', async () => {
-      const { body, type } = await get('/release-manifest.json');
-      ensure(jsonMime.test(type), 'Manifest nema JSON sadržaj.');
-      const value = parseJson(body)?.revision;
-      ensure(
-        typeof value === 'string' && validRevision.test(value),
-        'Manifest nema valjanu reviziju.',
-      );
-      revision = value;
-      ensure(
-        !expectedRevision || revision === expectedRevision,
-        `Očekivana revizija ${expectedRevision}.`,
-      );
-      return revision;
-    }),
-    ...contacts.map(([path, lang]) =>
-      report(`Kontakt i obrazac (${lang.toUpperCase()})`, path, async () => {
-        const body = await html(path);
-        ensure(
-          new RegExp(`<html[^>]+lang="${lang}"`, 'i').test(body) &&
-            /<form\b[^>]*\bdata-contact-form\b/i.test(body) &&
-            /name="form_agreement"/i.test(body),
-          'Nedostaje jezična stranica, obrazac ili polje privole.',
-        );
-        return 'Kontaktna stranica i obrazac prisutni.';
-      }),
-    ),
     report('Tokeni obrasca i sesija', '/form-tokens, /gct', async () => {
       const result = await get('/form-tokens', { session: true });
       ensure(jsonMime.test(result.type), 'Odgovor tokena nije JSON.');
@@ -180,50 +154,81 @@ export async function inspectSite({
       );
       return 'HTTP 200 i no-store.';
     }),
-    report('Upute tražilicama', '/robots.txt', async () => {
-      const { body, type } = await get('/robots.txt');
-      ensure(
-        /^text\/plain\b/i.test(type) &&
-          /^sitemap:\s*https:\/\/www\.dentvitalis\.com\//im.test(body) &&
-          !/^\s*disallow:\s*\/\s*$/im.test(body),
-        'Nedostaje sitemap ili robots.txt blokira cijelu stranicu.',
-      );
-      return 'Sitemap je naveden, stranica nije u cijelosti blokirana.';
-    }),
-    report('Sitemap', '/sitemap-index.xml', async () => {
-      const { body, type } = await get('/sitemap-index.xml');
-      ensure(
-        xmlMime.test(type) &&
-          /<sitemapindex\b/i.test(body) &&
-          /<loc>https:\/\/www\.dentvitalis\.com\//i.test(body),
-        'Sitemap nije valjan XML s javnim adresama.',
-      );
-      return 'XML indeks s adresama DentVitalisa.';
-    }),
-    report('Hrvatski XML cjenik', '/cjenici/aktualni.xml', async () => {
-      const { body, type } = await get('/cjenici/aktualni.xml');
-      ensure(
-        xmlMime.test(type) &&
-          /<Cjenik[\s>]/.test(body) &&
-          /<Usluga[\s>]/.test(body) &&
-          /<bazna_cijena>[^<]+<\/bazna_cijena>/.test(body),
-        'XML cjenik ili bazne cijene nedostaju.',
-      );
-      return 'XML cjenik s baznim cijenama.';
-    }),
-    ...[...new Set(paths)]
-      .filter(
-        (path) => !contacts.some(([known]) => known === path) && path !== '/',
-      )
-      .map((path) =>
-        report('Stranica iz objave', path, async () => {
-          await html(path);
-          return 'HTTP 200 i očekivani sadržaj.';
+  ];
+  if (!quick)
+    pending.push(
+      report('Aktivna revizija', '/release-manifest.json', async () => {
+        const { body, type } = await get('/release-manifest.json');
+        ensure(jsonMime.test(type), 'Manifest nema JSON sadržaj.');
+        const value = parseJson(body)?.revision;
+        ensure(
+          typeof value === 'string' && validRevision.test(value),
+          'Manifest nema valjanu reviziju.',
+        );
+        revision = value;
+        ensure(
+          !expectedRevision || revision === expectedRevision,
+          `Očekivana revizija ${expectedRevision}.`,
+        );
+        return revision;
+      }),
+      ...contacts.map(([path, lang]) =>
+        report(`Kontakt i obrazac (${lang.toUpperCase()})`, path, async () => {
+          const body = await html(path);
+          ensure(
+            new RegExp(`<html[^>]+lang="${lang}"`, 'i').test(body) &&
+              /<form\b[^>]*\bdata-contact-form\b/i.test(body) &&
+              /name="form_agreement"/i.test(body),
+            'Nedostaje jezična stranica, obrazac ili polje privole.',
+          );
+          return 'Kontaktna stranica i obrazac prisutni.';
         }),
       ),
-  ]);
+      report('Upute tražilicama', '/robots.txt', async () => {
+        const { body, type } = await get('/robots.txt');
+        ensure(
+          /^text\/plain\b/i.test(type) &&
+            /^sitemap:\s*https:\/\/www\.dentvitalis\.com\//im.test(body) &&
+            !/^\s*disallow:\s*\/\s*$/im.test(body),
+          'Nedostaje sitemap ili robots.txt blokira cijelu stranicu.',
+        );
+        return 'Sitemap je naveden, stranica nije u cijelosti blokirana.';
+      }),
+      report('Sitemap', '/sitemap-index.xml', async () => {
+        const { body, type } = await get('/sitemap-index.xml');
+        ensure(
+          xmlMime.test(type) &&
+            /<sitemapindex\b/i.test(body) &&
+            /<loc>https:\/\/www\.dentvitalis\.com\//i.test(body),
+          'Sitemap nije valjan XML s javnim adresama.',
+        );
+        return 'XML indeks s adresama DentVitalisa.';
+      }),
+      report('Hrvatski XML cjenik', '/cjenici/aktualni.xml', async () => {
+        const { body, type } = await get('/cjenici/aktualni.xml');
+        ensure(
+          xmlMime.test(type) &&
+            /<Cjenik[\s>]/.test(body) &&
+            /<Usluga[\s>]/.test(body) &&
+            /<bazna_cijena>[^<]+<\/bazna_cijena>/.test(body),
+          'XML cjenik ili bazne cijene nedostaju.',
+        );
+        return 'XML cjenik s baznim cijenama.';
+      }),
+      ...[...new Set(paths)]
+        .filter(
+          (path) => !contacts.some(([known]) => known === path) && path !== '/',
+        )
+        .map((path) =>
+          report('Stranica iz objave', path, async () => {
+            await html(path);
+            return 'HTTP 200 i očekivani sadržaj.';
+          }),
+        ),
+    );
+  const checks = await Promise.all(pending);
 
-  if (browserCheck) {
+  if (!quick && browserCheck) {
     for (const [label, path, width, popup] of [
       ['Obrazac na desktopu', '/hr/kontakt', 1440, false],
       ['Kontaktni popup na mobitelu', '/hr', 390, true],
@@ -256,7 +261,7 @@ export async function inspectSite({
     : checks.some((result) => result.status === 'NEPOTVRĐENO')
       ? 'NEPOTVRĐENO'
       : 'OK';
-  return { status, revision, checks, started };
+  return { status, revision, checks, started, quick };
 }
 
 export function formatReport(report, browser) {
@@ -266,16 +271,20 @@ export function formatReport(report, browser) {
     timeZone: 'Europe/Zagreb',
   }).format(report.started);
   return [
-    `DentVitalis — ${report.status}`,
+    `DentVitalis${report.quick ? ' — brza provjera' : ''} — ${report.status}`,
     `Provjereno ${localTime} (Rijeka)`,
-    `Aktivna revizija ${report.revision ?? 'nepotvrđena'}`,
+    ...(report.quick
+      ? []
+      : [`Aktivna revizija ${report.revision ?? 'nepotvrđena'}`]),
     '',
     ...report.checks.map(
       (item) =>
         `- ${item.status} | ${item.label} (${item.path}) — ${item.detail}`,
     ),
     '',
-    ...(browser ? [] : ['Pregledničko popunjavanje obrasca nije pokrenuto.']),
+    ...(browser || report.quick
+      ? []
+      : ['Pregledničko popunjavanje obrasca nije pokrenuto.']),
     'Provjera staje prije slanja upita. Dostava u inbox i CRM nije dio ovog izvještaja.',
     '',
   ].join('\n');
@@ -285,6 +294,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       browser: { type: 'boolean' },
+      quick: { type: 'boolean' },
       'expected-revision': { type: 'string' },
       path: { type: 'string', multiple: true },
       output: { type: 'string' },
@@ -302,10 +312,22 @@ async function main() {
     process.exitCode = 2;
     return;
   }
+  if (values.quick && (values.browser || expectedRevision || paths.length)) {
+    console.error(
+      'Za provjeru preglednika, revizije ili dodatnih stranica koristi puni pregled.',
+    );
+    process.exitCode = 2;
+    return;
+  }
   const browserCheck = values.browser
     ? (await import('./probe-live-contact.mjs')).probeLiveContact
     : undefined;
-  const report = await inspectSite({ browserCheck, expectedRevision, paths });
+  const report = await inspectSite({
+    browserCheck,
+    expectedRevision,
+    paths,
+    quick: values.quick,
+  });
   const text = formatReport(report, values.browser);
   console.log(text);
   if (values.output) await writeFile(values.output, text);

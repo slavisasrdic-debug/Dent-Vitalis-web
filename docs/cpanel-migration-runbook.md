@@ -108,6 +108,16 @@ zaustavi automatizirani preglednik, provjeri pogođenu stavku iz stvarnog
 preglednika prije zaključka o kvaru. Provjeru hashova, sigurnosne kopije
 i datoteka backenda napravi u cPanelu po manifestu paketa.
 
+### Brza provjera s GitHuba
+
+Workflow **DentVitalis quick production check** zakazan je svakih pet minuta.
+Provjerava sadržaj naslovnice, `/form-tokens`, podudarnost GCT-a unutar iste
+sesije i GET `/send`. Nakon neuspjelog pokušaja čeka 15 sekundi i ponavlja
+provjeru. Drugi pad označava izvršavanje kao neuspješno, a sažetak navodi
+pogođenu rutu i razlog. Obavijesti o neuspješnom izvršavanju ovise o
+postavkama vlasnikova GitHub računa i potvrđuju se primitkom obavijesti.
+[Povijest brzih provjera](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/workflows/monitor-availability.yml).
+
 ### Dnevni izvještaj s GitHuba
 
 Workflow **DentVitalis production checks** zakazan je svaki dan u 08:15 po
