@@ -3,6 +3,10 @@
 ## Aktivni status i pravila održavanja — 3. prosinca 2026.
 
 Posljednja potvrđena statična revizija je `20261125-hr-base-prices-v29`.
+Dana 3. prosinca 2026. u 18:35 UTC prošlo je svih 14 javnih provjera iz
+GitHub Actionsa, uključujući sesiju obrasca te unos i obveznu privolu na
+desktopu i mobitelu. Test je stao prije slanja upita.
+[Izvještaj provjere](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/runs/47175062799).
 Objave i održavanje vodi ovaj odjeljak. Ispod njega je arhiva migracije.
 
 Prihvat objave znači da posjetitelj može otvoriti naslovnicu, koristiti
@@ -34,9 +38,9 @@ prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
   V29 manifest, `/hr/kontakt` i `/send` s HTTP 200. `/form-tokens` vraća
   HTTP 200, oba neprazna JSON polja i `no-store`. `/gct` vraća 200 i
   podudara se s GCT-om u istoj sesiji. U evidenciji su samo ishodi provjera.
-- Kasniji javni dohvat 3. prosinca prikazao je sadržaj naslovnice.
-  Potpuna ponovljena provjera iz Codespacesa ostala je nepotvrđena jer je
-  zaštita weba zaustavila pristup testu obrasca i PHP rutama.
+- Kasnije 3. prosinca zaštita weba zaustavila je test obrasca i PHP ruta iz
+  Codespacesa. Uslijedila je uspješna provjera iz GitHub Actionsa zabilježena
+  na vrhu ovog odjeljka.
 - Provjera javnog obrasca prije slanja 3. prosinca prošla je u svih pet
   jezika na desktopu, te na hrvatskom u inline i popup prikazu na 390 px.
   Potvrđeni su unos, obvezna privola, validacija e-maila, odabir PDF-a i
