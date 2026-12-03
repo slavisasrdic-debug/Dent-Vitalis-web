@@ -1,0 +1,55 @@
+name: DentVitalis production checks
+
+on:
+  schedule:
+    - cron: '15 8 * * *'
+      timezone: Europe/Zagreb
+  workflow_dispatch:
+    inputs:
+      expected_revision:
+        description: Expected live manifest revision (optional)
+        type: string
+      send_email:
+        description: Send this check report to the configured mailbox
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dentvitalis-production-checks
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Prepare browser
+        continue-on-error: true
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Check public website and form before submission
+        env:
+          EXPECTED_REVISION: ${{ inputs.expected_revision }}
+        run: |
+          options=(--browser --output "$RUNNER_TEMP/dentvitalis-report.txt")
+          if [ -n "$EXPECTED_REVISION" ]; then
+            options+=(--expected-revision "$EXPECTED_REVISION")
+          fi
+          node scripts/check-live-site.mjs "${options[@]}"
+      - name: Send the report
+        if: always() && (github.event_name == 'schedule' || inputs.send_email)
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MONITOR_MAIL_FROM: ${{ secrets.MONITOR_MAIL_FROM }}
+          MONITOR_MAIL_TO: ${{ secrets.MONITOR_MAIL_TO }}
+        run: node scripts/email-health-report.mjs "$RUNNER_TEMP/dentvitalis-report.txt"

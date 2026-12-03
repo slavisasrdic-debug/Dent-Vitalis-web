@@ -41,6 +41,11 @@ prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
 
 ### Objava i čišćenje na cPanelu
 
+Jedna osoba ili agent vodi cijeli zahvat. Mjesto za ZIP je File Manager →
+`/home2/dentvita/releases/<revizija>/`. Raspakiraj ga u privatnoj mapi
+te primijeni README iz paketa. Git Version Control trenutačno nema povezan
+repozitorij i cPanel prikazuje ograničenje pristupa ljusci.
+
 1. Utvrdi aktivnu verziju, pročitaj README i manifest te evidentiraj pune
    putanje planiranih izmjena. Izradi i provjeri privatnu sigurnosnu kopiju
    zahvaćenih datoteka te provjeri da postoji aktualna kopija PHP backenda.
@@ -57,6 +62,43 @@ prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
    Nakon izmjene backenda potvrdi dostavu testnog upita u inbox i CRM zasebno.
 4. Zabilježi vrijeme, reviziju, točne izmijenjene putanje, lokaciju backupa
    i rezultate provjera.
+
+### Javna provjera prije i poslije objave
+
+Pokreni isti alat prije i poslije zamjene. Upiši reviziju iz produkcijskog
+manifesta za početnu provjeru te reviziju paketa za završnu. Završnoj provjeri
+dodaj promijenjene javne stranice, ponavljanjem opcije `--path`.
+
+```bash
+npm run monitor:live -- --browser --expected-revision OCEKIVANA_REVIZIJA --path /hr/cjenik
+```
+
+`OK` potvrđuje cijeli pokrenuti skup provjera. Pri `PAD` slijedi postupak
+iz prethodnog odjeljka. Pri `NEPOTVRĐENO`, primjerice kad zaštita weba
+zaustavi automatizirani preglednik, provjeri pogođenu stavku iz stvarnog
+preglednika prije zaključka o kvaru. Provjeru hashova, sigurnosne kopije
+i datoteka backenda napravi u cPanelu po manifestu paketa.
+
+### Dnevni izvještaj s GitHuba
+
+Workflow **DentVitalis production checks** sastavlja izvještaj u 08:15 po
+vremenu u Rijeci. Provjerava HTTPS naslovnicu, reviziju, kontaktnih pet
+jezika, sesiju obrasca, `/send` preko GET-a, robots, sitemap, XML cjenik
+i popunjavanje hrvatskog obrasca na desktopu i u mobilnom popupu. Test
+staje prije gumba „Pošalji”. Inbox i CRM zasebno se provjeravaju pri
+odobrenom testu dostave, kao gore.
+
+Detalji su u sažetku pokretanja na GitHubu. Izvještaj se šalje i kad neka
+provjera padne, nakon što se u GitHub Actions Secrets unesu
+`RESEND_API_KEY` (ključ za slanje), `MONITOR_MAIL_FROM` (adresa
+pošiljatelja dopuštena na tom računu) i `MONITOR_MAIL_TO` (isključivo
+adresa koju je vlasnik potvrdio). Nakon unosa pokreni workflow ručno uz
+`send_email` i potvrdi primitak maila. Ako pošiljatelj još nije spojen,
+workflow prijavljuje da dostava nije konfigurirana.
+
+GitHubov raspored može kasniti. U javnom repozitoriju GitHub može isključiti
+raspored nakon 60 dana bez aktivnosti. U tom slučaju ponovno ga uključi
+u Actions i pošalji probni izvještaj.
 
 ## Povijest postupka od 4. listopada 2026.
 
