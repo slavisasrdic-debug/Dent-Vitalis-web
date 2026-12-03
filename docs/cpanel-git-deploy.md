@@ -9,13 +9,19 @@ reviziju, promijenjene stranice i obrazac do slanja.
 
 ## Trenutačno stanje na cPanelu
 
-Postojeći **DentVitalis Git Deploy** nalazi se u privatnoj mapi
-`/home2/dentvita/repositories/dentvitalis-deploy`. Inicijalni Git dohvat
-postavio je granu `main` na `cad970c9530445b2fc3f60c90a518c0a41d2ab1b`.
-Snimke zaslona pokazuju isti **HEAD Commit** i **Last Deployed SHA**.
-To je bila proba privatnog zapisa. Dostavljeni prikaz kartice **Pull or
-Deploy** još nema **Update from Remote**. Gumb **Update** u **Basic
-Information** sprema odabir grane i naziv repozitorija.
+Vlasnik je 3. prosinca 2026. ponovno registrirao **DentVitalis Git Deploy**
+iz postojeće privatne mape `/home2/dentvita/repositories/dentvitalis-deploy`.
+cPanel je prikazao GitHub kao **Remote URL** i omogućio oba gumba.
+**Update from Remote** uspješno je povukao `main` s `cad970c` na
+`efd4d17`, a **Deploy HEAD Commit** upisao je isti
+`efd4d17edc86de21cfbf78e2ac0fc961567bd08f` pod **Last Deployed SHA**.
+Dokaz su snimke koraka iz vlasnikove cPanel sesije.
+
+Commit je probni i sadrži samo zadatak za privatni zapis. Privatna
+datoteka `rezultat.txt` nije zasebno očitana na serveru. Provjera PHP
+ruta iz Codespacesa nakon probe ostala je nepotvrđena zbog ograničenja
+pristupa. Prvo izdanje s javnim datotekama prolazi produkcijske provjere
+iz runbooka.
 
 ## Jednokratno postavljanje i prihvat gumba
 
@@ -41,7 +47,8 @@ Information** sprema odabir grane i naziv repozitorija.
 
 Na razvojnom računalu ista parcijalna Git konfiguracija povukla je s
 GitHuba `cad970c → 6053be6` i upisala privatnu potvrdu. Kopija je zauzela
-0,9 MiB. Prihvat na cPanelu traži dokaz iz koraka 2 i 3.
+0,9 MiB. cPanel je naknadno potvrdio povlačenje i deploy prema gore
+navedenim snimkama.
 
 Ako je potrebna nova kopija kroz **Clone a Repository**, na commitu
 `c0df86c` puni checkout s LFS pokazivačima zauzima oko 150 MiB plus Git

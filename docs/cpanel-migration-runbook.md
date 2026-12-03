@@ -56,8 +56,8 @@ prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
 Za redovne statične objave odabran je
 [Update from Remote → Deploy HEAD Commit](cpanel-git-deploy.md).
 Agent provjeri i objavi izdanje na GitHub grani `main`. Vlasnik u cPanelu
-preuzme očekivani commit i pokrene objavu. Putanja do uspješnog probnog
-izvršenja vodi se u zapisu Git objave.
+preuzme očekivani commit i pokrene objavu. Oba koraka potvrđena su u
+cPanelu 3. prosinca 2026. na privatnoj probi commita `efd4d17`.
 
 1. Utvrdi aktivnu verziju, pročitaj manifest te evidentiraj pune
    putanje planiranih izmjena. Izradi i provjeri privatnu sigurnosnu kopiju
