@@ -336,7 +336,7 @@ async function main() {
   if (process.env.GITHUB_OUTPUT)
     await appendFile(
       process.env.GITHUB_OUTPUT,
-      `report=${Buffer.from(text).toString('base64')}\n`,
+      `report=${Buffer.from(JSON.stringify(report)).toString('base64')}\n`,
     );
   if (report.status !== 'OK') process.exitCode = 1;
 }

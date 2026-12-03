@@ -130,8 +130,10 @@ staje prije gumba „Pošalji”. Inbox i CRM zasebno se provjeravaju pri
 odobrenom testu dostave, kao gore.
 
 Rezultat se čita u sažetku pokretanja na GitHubu. Nakon postavljanja
-dostave Gmail šalje izvještaj na potvrđenu adresu primatelja i kad neka
-provjera padne.
+dostave Gmail šalje izvještaj potvrđenim primateljima i kad neka provjera
+padne. Predmet počinje statusom **OK**, **PROBLEM** ili **NEPOTVRĐENO**. E-mail
+prikazuje sažetak ili pojedinosti neuspjelih i nepotvrđenih provjera. Puni
+popis provjera dostupan je preko poveznice na zapis GitHub Actionsa.
 
 #### Jednokratno postavljanje slanja
 
@@ -145,7 +147,8 @@ provjera padne.
    uvjete dostupnosti lozinke i postupak opoziva.
 3. U istom okruženju postavi **Environment variable** `MONITOR_GMAIL_SENDER`
    na Gmail adresu pošiljatelja. **Environment secret** `MONITOR_MAILBOX`
-   sadrži potvrđenu adresu primatelja.
+   sadrži potvrđenu adresu glavnog primatelja. Za dodatnog primatelja postavi
+   **Environment secret** `MONITOR_ADDITIONAL_MAILBOX`.
 4. U [DentVitalis production checks](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/workflows/monitor-live-site.yml)
    na grani `main` pokreni jedan test uz `send_email` i potvrdi primitak u
    sandučiću. Nakon primitka postavi [GitHub varijablu repozitorija](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/settings/variables/actions)

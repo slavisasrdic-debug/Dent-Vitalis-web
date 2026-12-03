@@ -72,7 +72,10 @@ jobs:
       - name: Send the report through Gmail
         env:
           MONITOR_MAILBOX: ${{ secrets.MONITOR_MAILBOX }}
+          MONITOR_ADDITIONAL_MAILBOX: ${{ secrets.MONITOR_ADDITIONAL_MAILBOX }}
           MONITOR_GMAIL_SENDER: ${{ vars.MONITOR_GMAIL_SENDER }}
           MONITOR_GMAIL_APP_PASSWORD: ${{ secrets.MONITOR_GMAIL_APP_PASSWORD }}
           REPORT_BASE64: ${{ needs.checks.outputs.report }}
+          CHECKS_RESULT: ${{ needs.checks.result }}
+          REPORT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 scripts/email-health-report.py
