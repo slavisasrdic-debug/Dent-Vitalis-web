@@ -129,60 +129,24 @@ i popunjavanje hrvatskog obrasca na desktopu i u mobilnom popupu. Test
 staje prije gumba „Pošalji”. Inbox i CRM zasebno se provjeravaju pri
 odobrenom testu dostave, kao gore.
 
-Rezultat se čita u sažetku pokretanja na GitHubu. Po završetku jednokratnog
-postavljanja u Chamango Microsoft 365 računu izvještaj se može slati iz
-potvrđenog sandučića natrag u isti sandučić i kad neka provjera padne.
+Rezultat se čita u sažetku pokretanja na GitHubu. Nakon postavljanja
+dostave Gmail šalje izvještaj na potvrđenu adresu primatelja i kad neka
+provjera padne.
 
 #### Jednokratno postavljanje slanja
 
-1. Vlasnik repozitorija u [GitHub Settings → Environments](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/settings/environments)
-   izradi `dentvitalis-monitor-mail`. Pod **Deployment branches and tags**
-   odaberi **Selected branches and tags** i dodaj pravilo tipa **Branch**
-   s vrijednošću `main`.
-2. Administrator Chamango Microsofta 365 u [Microsoft Entra](https://entra.microsoft.com/)
-   registrira aplikaciju **DentVitalis Monitor Mail** za Chamango direktorij.
-   U **Certificates & secrets → Federated credentials → Add credential**
-   odabere **Other issuer** i unese ove vrijednosti.
-
-   | Polje    | Vrijednost                                                                                           |
-   | -------- | ---------------------------------------------------------------------------------------------------- |
-   | Issuer   | `https://token.actions.githubusercontent.com`                                                        |
-   | Subject  | `repo:slavisasrdic-debug@247825005/Dent-Vitalis-web@1354447547:environment:dentvitalis-monitor-mail` |
-   | Audience | `api://AzureADTokenExchange`                                                                         |
-   | Name     | `dentvitalis-monitor-mail`                                                                           |
-
-3. Exchange Online administrator dodijeli aplikaciji samo ulogu
-   `Application Mail.Send` u opsegu jednog sandučića. **Application (client) ID**
-   i **Object ID** iz primjera uzmi s iste stranice aplikacije pod
-   **Enterprise applications**. Exchange treba identifikator servisnog
-   principala iz tog zaslona.
-
-   ```powershell
-   Connect-ExchangeOnline
-   $mailbox = '<potvrđena adresa sandučića>'
-   $appId = '<Application (client) ID>'
-   $principalId = '<Object ID iz Enterprise applications>'
-   $scope = 'DentVitalis Monitor Mailbox'
-   $filter = "EmailAddresses -eq 'smtp:$mailbox'"
-   $recipients = @(Get-Recipient -Filter $filter -ErrorAction Stop)
-   if ($recipients.Count -ne 1 -or [string]$recipients[0].PrimarySmtpAddress -ne $mailbox) {
-     throw 'Pravilo mora obuhvatiti točno potvrđeni sandučić.'
-   }
-   New-ServicePrincipal -AppId $appId -ObjectId $principalId -DisplayName 'DentVitalis Monitor Mail' -ErrorAction Stop
-   New-ManagementScope -Name $scope -RecipientRestrictionFilter $filter -ErrorAction Stop
-   New-ManagementRoleAssignment -Name 'DentVitalis Monitor Mail Send' -Role 'Application Mail.Send' -App $principalId -CustomResourceScope $scope -ErrorAction Stop
-   Test-ServicePrincipalAuthorization -Identity $principalId -Resource $mailbox
-   ```
-
-   Rezultat mora imati `Application Mail.Send` i `InScope=True`.
-   Dodjela `Mail.Send` za cijeli direktorij u Entra API permissions
-   proširila bi pristup izvan tog opsega. [Microsoftova uputa za ograničene Exchange ovlasti](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac).
-
-4. U GitHub okruženju dodaj **Environment secret** `MONITOR_MAILBOX` s
-   potvrđenom adresom. Dodaj **Environment variables** `MONITOR_ENTRA_CLIENT_ID`
-   s Application (client) ID-em i `MONITOR_ENTRA_TENANT_ID` s Directory
-   (tenant) ID-em. GitHub za slanje koristi kratkotrajnu vjerodajnicu.
-5. U [DentVitalis production checks](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/workflows/monitor-live-site.yml)
+1. U [GitHub Settings → Environments](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/settings/environments)
+   koristi okruženje `dentvitalis-monitor-mail`. Pod **Deployment branches and tags**
+   okruženje mora imati pravilo tipa **Branch** s vrijednošću `main`.
+2. Na Google računu pošiljatelja s uključenom provjerom u dva koraka izradi
+   [lozinku za aplikaciju](https://myaccount.google.com/apppasswords). Spremi je
+   izravno u GitHub okruženje kao **Environment secret** `MONITOR_GMAIL_APP_PASSWORD`.
+   [Googleova uputa](https://support.google.com/accounts/answer/185833) navodi
+   uvjete dostupnosti lozinke i postupak opoziva.
+3. U istom okruženju postavi **Environment variable** `MONITOR_GMAIL_SENDER`
+   na Gmail adresu pošiljatelja. **Environment secret** `MONITOR_MAILBOX`
+   sadrži potvrđenu adresu primatelja.
+4. U [DentVitalis production checks](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/workflows/monitor-live-site.yml)
    na grani `main` pokreni jedan test uz `send_email` i potvrdi primitak u
    sandučiću. Nakon primitka postavi [GitHub varijablu repozitorija](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/settings/variables/actions)
    `MONITOR_MAIL_ENABLED` na `true`. Dnevno slanje potvrdi primitkom prve
