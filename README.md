@@ -93,11 +93,11 @@ npm run preview
 
 ## Objava na cPanel
 
-Za redovne objave na postojećem hostingu koristi aktualni
-[cPanel runbook](docs/cpanel-migration-runbook.md). Status postupka u dva klika
-vodi se u [zapisu Git objave](docs/cpanel-git-deploy.md). Nakon objave provjeri
-stvarnu naslovnicu, promijenjene stranice i kontaktni obrazac do slanja na
-javnoj domeni. Javni test pokreće `npm run monitor:live -- --browser`.
+Za redovne statične objave koristi [produkcijski ZIP i upute za cPanel](docs/cpanel-zip-deploy.md).
+Agent pripremi paket za potvrđeni commit na GitHubu, a vlasnik pokreće objavu
+u cPanelu. Prije i poslije objave primijeni [provjere iz runbooka](docs/cpanel-migration-runbook.md#javna-provjera-prije-i-poslije-objave).
+Javni test pokreće `npm run monitor:live -- --browser`.
+Status probnog postupka u dva klika vodi se u [zapisu Git objave](docs/cpanel-git-deploy.md).
 
 Povijesne provjere prve migracije opisuje
 [evidencija migracije](data/migration-readiness.json). Lokalne zaštite

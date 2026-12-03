@@ -1,5 +1,8 @@
 # DentVitalis — Update i Deploy u cPanelu
 
+Redovne statične objave idu po [ZIP postupku](cpanel-zip-deploy.md).
+Ovaj dokument bilježi zasebnu probu objave Git commita kroz cPanel.
+
 Ciljani postupak koristi postojeći GitHub repozitorij
 [Dent-Vitalis-web](https://github.com/slavisasrdic-debug/Dent-Vitalis-web),
 granu `main` i **Git Version Control → Manage → Pull or Deploy**. Izdanje
@@ -40,7 +43,7 @@ U zapis unijeti datum, GitHub izvor, granu, putanju cPanel repozitorija,
 SHA probnog commita i rezultat oba koraka. Produkcijsko izdanje dobiva
 zaseban zapis i provjere iz runbooka.
 
-## Iduća objava
+## Uvjeti za buduću Git objavu
 
 Nakon prihvata oba koraka buduće izdanje mora uključiti pregledane upute za objavu
 u `.cpanel.yml`. Na cPanelu se zatim svaki put koristi **Update from Remote

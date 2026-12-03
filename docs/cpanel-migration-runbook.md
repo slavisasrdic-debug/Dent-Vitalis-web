@@ -3,10 +3,10 @@
 ## Aktivni status i pravila održavanja — 3. prosinca 2026.
 
 Posljednja potvrđena statična revizija je `20261125-hr-base-prices-v29`.
-Dana 3. prosinca 2026. u 18:35 UTC prošlo je svih 14 javnih provjera iz
+Dana 3. prosinca 2026. u 20:27 UTC prošlo je svih 14 javnih provjera iz
 GitHub Actionsa, uključujući sesiju obrasca te unos i obveznu privolu na
 desktopu i mobitelu. Test je stao prije slanja upita.
-[Izvještaj provjere](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/runs/47175062799).
+[Izvještaj provjere](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/runs/47195885854).
 Objave i održavanje vodi ovaj odjeljak. Ispod njega je arhiva migracije.
 
 Prihvat objave znači da posjetitelj može otvoriti naslovnicu, koristiti
@@ -53,13 +53,17 @@ prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
 
 ### Objava i čišćenje na cPanelu
 
-Jedna osoba ili agent vodi cijeli zahvat. Mjesto za ZIP je File Manager →
-`/home2/dentvita/releases/<revizija>/`. Raspakiraj ga u privatnoj mapi
-te primijeni README iz paketa. Ciljani postupak iz postojećeg repozitorija
-na GitHubu je [Update from Remote → Deploy HEAD Commit](cpanel-git-deploy.md).
-Dana 3. prosinca cPanel je zabilježio probni deploy `cad970c`. **Update from Remote**
-još nije potvrđen. Zasebni
-[ZIP postupak](cpanel-zip-deploy.md) dokumentira ranije pripremljenu mogućnost.
+Redovne statične objave idu po [ZIP postupku](cpanel-zip-deploy.md).
+Agent pripremi i provjeri jedan produkcijski paket iz potvrđenog GitHub
+commita. Vlasnik učita paket u privatnu mapu, pokrene objavu prema README-u
+i prenese rezultat. Agent provede javnu provjeru prije i poslije objave
+te zabilježi rezultat. GitHub commit ili upload ZIP-a sami po sebi
+ne aktiviraju izdanje.
+
+[Update from Remote → Deploy HEAD Commit](cpanel-git-deploy.md) ostaje
+probni postupak za objavu Git commita. cPanel je 3. prosinca zabilježio
+probni deploy `cad970c`. Preuzimanje preko **Update from Remote** još
+čeka potvrdu.
 
 1. Utvrdi aktivnu verziju, pročitaj README i manifest te evidentiraj pune
    putanje planiranih izmjena. Izradi i provjeri privatnu sigurnosnu kopiju
@@ -80,15 +84,15 @@ još nije potvrđen. Zasebni
 
 ### Javna provjera prije i poslije objave
 
-Provjere se provode nakon svakog **Updatea** i svakog **Deploya**, i za
-parcijalnu statičnu izmjenu. Dnevni nadzor ima vlastiti raspored.
+Svaku objavu provjeri nakon pripreme paketa i nakon primjene. Dnevni
+nadzor ima vlastiti raspored.
 
-1. **Nakon Updatea, prije Deploya.** Provjeri preuzeti commit i manifest,
+1. **Nakon pripreme, prije objave.** Provjeri preuzeti commit i manifest,
    planirane putanje te hashove prema izdanju i aktivnom stanju. Provjeri
    dostupnost privatne sigurnosne kopije i prisutnost `public_html/index.php`,
    aktivnog `.htaccess` i privatnog `application/`. Pokreni javnu provjeru
    za trenutačnu produkcijsku reviziju prije odobrenja objave.
-2. **Nakon Deploya.** Provjeri završne hashove iz manifesta i prisutnost
+2. **Nakon objave.** Provjeri završne hashove iz manifesta i prisutnost
    istih datoteka backenda. Pokreni isti javni test s revizijom novog
    izdanja. Dodaj promijenjene javne stranice, ponavljanjem opcije `--path`.
    Evidentiraj oba rezultata uz commit, reviziju i lokaciju backupa.
@@ -164,9 +168,10 @@ u Actions i pošalji probni izvještaj.
 - Ručni test s glavnim primateljem u polju **To** i dodatnim primateljem u
   polju **Cc** uspješno je završio. Prošle su provjere weba i obrazaca, a Gmail
   je prihvatio novi izvještaj za oba primatelja. [Zapis probnog slanja](https://github.com/slavisasrdic-debug/Dent-Vitalis-web/actions/runs/47195885854).
-- Potvrđeno je `MONITOR_MAIL_ENABLED=true`. Prvo pokretanje po rasporedu je
-  4. prosinca 2026. u 08:15 po vremenu `Europe/Zagreb`. E-mail se šalje
-  nakon izvršenih provjera.
+- Potvrđeno je `MONITOR_MAIL_ENABLED=true`. Prvi termin po rasporedu je
+  4. prosinca 2026. u 07:15 UTC (08:15 `Europe/Zagreb`). E-mail se šalje
+  nakon izvršenih provjera. Prvo pokretanje s događajem `schedule` još
+  nije zabilježeno.
 - Nakon prvog izvršenja u Actions provjeri događaj `schedule` i uspješan
   korak `email`. Dopuni ovu evidenciju poveznicom na pokretanje te zabilježi
   primitak u sandučićima kad se potvrdi.

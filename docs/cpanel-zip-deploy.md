@@ -1,11 +1,49 @@
 # DentVitalis — ZIP objava kroz cPanel
 
-Ovo je postupak za parcijalne statične objave. Izvor koda je GitHub. Izdanje
-ima jedan ZIP s razlikama prema aktivnoj reviziji i jednu naredbu za objavu.
-cPanelov Git Version Control služi objavi Git commita. Za ZIP koristimo
-cPanelove alate Web Disk i Cron Jobs.
+Ovo je zadani postupak za redovne parcijalne statične objave. Agent
+priprema produkcijski ZIP iz potvrđenog GitHub commita. Vlasnik ga učitava
+u privatnu mapu u cPanelu i pokreće objavu prema README-u paketa.
 
-## Postavljanje i proba
+## Priprema i predaja na GitHubu
+
+1. Utvrdi aktivnu produkcijsku reviziju i početne SHA-256 vrijednosti
+   svih datoteka koje izdanje mijenja. Iz provjerenog GitHub commita
+   pripremi jedan produkcijski ZIP s odobrenim statičnim razlikama,
+   README-om i manifestom. Manifest navodi dodavanja i zamjene,
+   početnu i novu reviziju te hasheve datoteka.
+2. Provjeri sadržaj, početne i završne hasheve, opseg i relevantne
+   korisničke tokove. U primopredaji navedi poveznicu za preuzimanje gotovog
+   ZIP-a s GitHuba, commit, točan naziv i SHA-256 paketa, revizije, mapu za
+   upload, korake primjene i povratka te javne provjere izdanja.
+3. Isporuči produkcijski paket kao datoteku izdanja na GitHubu. GitHubov
+   **Source code (zip)** je arhiva izvornog koda. Workflow **Stage cPanel
+   release** trenutačno priprema paket za razvojni pregled. Za objavu
+   koristi samo ZIP i SHA-256 iz konkretne primopredaje.
+
+## Redovna objava u cPanelu
+
+1. **Upload.** U cPanelu otvori **File Manager**, učitaj odobreni ZIP i
+   raspakiraj ga u privatnu mapu `/home2/dentvita/releases/<revizija>/`.
+   Provjeri SHA-256 ZIP-a, početnu reviziju i početne hasheve. Prije
+   zamjene provjeri javni web i spremi provjerenu privatnu sigurnosnu
+   kopiju pogođenih datoteka. [cPanel File Manager](https://docs.cpanel.net/cpanel/files/file-manager/)
+2. **Deploy.** Primijeni datoteke iz manifesta prema README-u paketa.
+   Postavi `release-manifest.json` posljednji. Zadrži isti korijen
+   `public_html`, aktivni `.htaccess`, `public_html/index.php` i privatni
+   `application/`. Ako se početna revizija ili hash razlikuje, zaustavi
+   primjenu i utvrdi razliku. Gumb **Deploy HEAD Commit** pripada
+   [Git postupku](cpanel-git-deploy.md).
+3. **Potvrda i povratak.** Provjeri završne hasheve, zatim novu reviziju,
+   promijenjene URL-ove i obrazac do slanja na javnom webu. Ako nakon
+   zamjene provjera potvrdi kvar, vrati pogođene datoteke iz privatnog
+   backupa prema uputi paketa i ponovi javnu provjeru.
+   [Kontrolna lista javnih provjera](cpanel-migration-runbook.md#javna-provjera-prije-i-poslije-objave)
+
+## Pomoćni alat za ZIP — postavljanje i proba
+
+Za izvedbu ZIP objave preko Web Diska i Cron Jobsa postoji pripremljena
+skripta. Prvo potvrdi uspješnu probu na cPanelu i zabilježi rezultat.
+Nakon toga se naredba iz primopredaje može koristiti za podržane ZIP pakete.
 
 1. U cPanelu otvori **Files → Web Disk**. Pod **Create an Additional Web Disk
    Account** odaberi zasebnog korisnika, za **Directory** upiši
@@ -36,7 +74,7 @@ cPanelove alate Web Disk i Cron Jobs.
    obrascem i njegovim zaštitnim predlošcima. Ovo se provjerava u cPanelu jer
    statični ZIP ne sadrži podatke za obnovu backenda.
 
-## Svaka sljedeća objava
+## Objava pomoću potvrđenog alata
 
 1. **Upload.** Prebaci dobiveni ZIP u Web Disk mapu i pričekaj da se prijenos
    završi. ZIP ostaje zapakiran. Pročitaj njegov README i potvrdi aktivnu
