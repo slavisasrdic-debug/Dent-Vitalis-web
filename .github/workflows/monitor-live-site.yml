@@ -7,6 +7,7 @@ on:
       - '.github/workflows/monitor-live-site.yml'
       - 'scripts/check-live-site.mjs'
       - 'scripts/probe-live-contact.mjs'
+      - 'scripts/email-health-report.py'
   schedule:
     - cron: '15 8 * * *'
       timezone: Europe/Zagreb
@@ -64,20 +65,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     environment: dentvitalis-monitor-mail
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - name: Send the report from the configured Microsoft 365 mailbox to itself
+      - name: Send the report through Gmail
         env:
           MONITOR_MAILBOX: ${{ secrets.MONITOR_MAILBOX }}
-          MONITOR_ENTRA_TENANT_ID: ${{ vars.MONITOR_ENTRA_TENANT_ID }}
-          MONITOR_ENTRA_CLIENT_ID: ${{ vars.MONITOR_ENTRA_CLIENT_ID }}
+          MONITOR_GMAIL_SENDER: ${{ vars.MONITOR_GMAIL_SENDER }}
+          MONITOR_GMAIL_APP_PASSWORD: ${{ secrets.MONITOR_GMAIL_APP_PASSWORD }}
           REPORT_BASE64: ${{ needs.checks.outputs.report }}
-        run: node scripts/email-health-report.mjs
+        run: python3 scripts/email-health-report.py
