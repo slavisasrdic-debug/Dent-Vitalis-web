@@ -25,11 +25,11 @@ preduvjet migracije. Put se ponovno razmatra samo uz novu izričitu odluku
 vlasnika i dokaz dostupnog pristupa, nakon izmjene zaštite i testova.
 Nema koraka koji automatski prepisuje `public_html` ili `application`.
 
-## Trenutačni smjer bez zahtjeva hostingu
+## Povijest API provjere
 
-Agent je potvrdio otvoreni **Security → Manage API Tokens** i navedenu podršku
-za API 2/UAPI. Ta provjera je završena; token nije stvoren, API pozivi nisu testirani.
-Git Version Control prikazuje 0 repozitorija; prethodni način objave nije utvrđen.
+U početnom pregledu agent je potvrdio dostupnost **Security → Manage API Tokens**
+i podršku za API 2/UAPI. Naknadni API pokušaj zabilježen je niže. Aktualni status
+cPanel Git repozitorija nalazi se u [zapisu Git objave](cpanel-git-deploy.md).
 
 Pripremljen je zaseban ručni `.github/workflows/probe-cpanel-api.yml`:
 jedan API 2 metadata GET, bez čitanja sadržaja i serverskih izmjena.

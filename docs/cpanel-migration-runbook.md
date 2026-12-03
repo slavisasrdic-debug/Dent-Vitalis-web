@@ -2,9 +2,14 @@
 
 ## Aktivni status i pravila održavanja — 3. prosinca 2026.
 
-Aktivna statična revizija je `20261125-hr-base-prices-v29`. Ovaj odjeljak
-ima prednost pri održavanju i utvrđivanju statusa. Niže navedeni koraci obnove,
-testovi i verzije opisuju ranije zahvate.
+Posljednja potvrđena statična revizija je `20261125-hr-base-prices-v29`.
+Objave i održavanje vodi ovaj odjeljak. Ispod njega je arhiva migracije.
+
+Prihvat objave znači da posjetitelj može otvoriti naslovnicu, koristiti
+promijenjenu stranicu i doći do slanja upita s ispravnom sesijom obrasca.
+Kod zahvata na dostavi, za koje je odobren testni upit, zasebno potvrdi
+primitak u inboxu i CRM-u. Tehnička potvrda cPanela bilježi izvršenje
+objave. Tek javna provjera potvrđuje rezultat za posjetitelja.
 
 ### Obnova kontaktnog obrasca 2. prosinca 2026.
 
@@ -29,6 +34,9 @@ prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
   V29 manifest, `/hr/kontakt` i `/send` s HTTP 200. `/form-tokens` vraća
   HTTP 200, oba neprazna JSON polja i `no-store`. `/gct` vraća 200 i
   podudara se s GCT-om u istoj sesiji. U evidenciji su samo ishodi provjera.
+- Kasniji javni dohvat 3. prosinca prikazao je sadržaj naslovnice.
+  Potpuna ponovljena provjera iz Codespacesa ostala je nepotvrđena jer je
+  zaštita weba zaustavila pristup testu obrasca i PHP rutama.
 - Provjera javnog obrasca prije slanja 3. prosinca prošla je u svih pet
   jezika na desktopu, te na hrvatskom u inline i popup prikazu na 390 px.
   Potvrđeni su unos, obvezna privola, validacija e-maila, odabir PDF-a i
@@ -105,9 +113,9 @@ i popunjavanje hrvatskog obrasca na desktopu i u mobilnom popupu. Test
 staje prije gumba „Pošalji”. Inbox i CRM zasebno se provjeravaju pri
 odobrenom testu dostave, kao gore.
 
-Detalji su u sažetku pokretanja na GitHubu. Izvještaj se šalje iz potvrđenog
-Microsoft 365 sandučića natrag u isti sandučić, i kad neka provjera padne.
-Jednokratno postavljanje slanja obavlja se u Chamango Microsoft 365 računu.
+Rezultat se čita u sažetku pokretanja na GitHubu. Po završetku jednokratnog
+postavljanja u Chamango Microsoft 365 računu izvještaj se može slati iz
+potvrđenog sandučića natrag u isti sandučić i kad neka provjera padne.
 
 1. U Microsoft Entra registriraj aplikaciju koja vjeruje GitHub Actions
    identitetu ovog repozitorija za okruženje `dentvitalis-monitor-mail`. U
@@ -128,16 +136,15 @@ GitHubov raspored može kasniti. U javnom repozitoriju GitHub može isključiti
 raspored nakon 60 dana bez aktivnosti. U tom slučaju ponovno ga uključi
 u Actions i pošalji probni izvještaj.
 
-## Povijest postupka od 4. listopada 2026.
+## Arhiva migracije iz listopada 2026.
 
-Ovo je jedina operativna procedura. Dokazi i statusi čuvaju se u
-[data/migration-readiness.json](../data/migration-readiness.json), posebno
-`procedure`. Prijašnji prijedlozi u Git povijesti nisu nalog za ponavljanje.
-GitHub je izvor koda; produkcija ostaje na postojećem cPanelu, bez promjene DNS-a.
-Cloudflare služi samo razvojnom pregledu.
+Ovdje su sačuvani tadašnji koraci i dokazi za migraciju i obnovu. Za
+redovne objave slijedi [aktivni odjeljak na vrhu](#aktivni-status-i-pravila-održavanja--3-prosinca-2026).
+Povijesna evidencija je u [migration-readiness.json](../data/migration-readiness.json)
+pod `procedure`.
 
-**AKTUALNO — v8 JE AKTIVAN, prethodne migracijske korake NE ponavljati:**
-vlasnik prenosi uspješnu in-place zamjenu sadržaja; sam `public_html` nije
+**Povijesni zapis — aktivacija v8 u listopadu 2026.**
+Vlasnik prenosi uspješnu in-place zamjenu sadržaja; sam `public_html` nije
 preimenovan ni obrisan, ostao je 0750. Svih 22 starih stavki sačuvano je u
 `backups/public-contents-before-inplace-v8-20261004/` (0700); failed-content
 backup ostaje prazan. Direktni index, naslovnica, pet jezika i galerija imaju
@@ -319,8 +326,8 @@ ponavljati. Odgovor blog hosta evidentirati poslije aktivacije, ne pretpostaviti
 Odobrenje nije dokaz izvršene objave ili runtime prihvata. Zapis je readiness
 `procedure.galleriaV8.fileManagerContinuation.blogRetirementApproval`.
 
-**NAJNOVIJE — v8 je uploadan prema cPanel agentu; nastavak bez overwritea:**
-vlasnik prenosi 692 datoteke/13 podmapa, 0644/0755, revision v8 i postojeću
+**Povijesni zapis — upload v8 i nastavak bez prepisivanja.**
+Vlasnik prenosi 692 datoteke/13 podmapa, 0644/0755, revision v8 i postojeću
 privatnu kodnu kopiju 147 datoteka (0700). Slobodna kvota prijavljena je kao
 78,67 MB; serverski SHA/točni bajtovi nisu potvrđeni. Copy je otkazan kod A.4;
 next root ostao je v3, aktivni web netaknut. Vlasnik traži nastavak do online.
@@ -335,7 +342,7 @@ Ovo je uputa, ne izvedena operacija ovog Codespaces agenta. Obvezne provjere
 pripremljenog roota i B.7–B.10 aktivacija/runtime/kodni rollback ostaju.
 Aktualni izvještaj: readiness `procedure.galleriaV8.fileManagerContinuation`.
 
-**AKTUALNO — galleria-v8, ima prednost nad povijesnim zapisima ispod:** vlasnik
+**Povijesni zapis — priprema galleria-v8.** Vlasnik
 je potvrdio SEO masterov zadnji pregledni prijedlog te odobrio talijanski
 `/galleria`, usklađivanje svih potrošača i završnu migraciju nakon provjere.
 Stari `/domande-e-risposte` dobiva točnu 301 na novi URL; osam dodatnih SEO
@@ -899,7 +906,7 @@ naknadno dovršio postavke. Razlikovati ta dva nalaza i ne ponavljati PUT.
 Token ostaje osjetljiv račun-wide pristup, ne read-only ključ. Opoziv ili
 produljenje nakon odluke o API putu zasebno evidentirati; ne raditi ih prešutno.
 
-### Aktualna pauza novog uploada — pripremljena PHP dopuna
+### Pauza uploada tijekom pripreme PHP dopune
 
 Vlasnik je zatražio cjelovit pregled prije novog uploada. Novi browser agent
 potvrdio je sadržaj stagea i `.htaccess`/PHP routing iz koda, svih pet zahvalnih

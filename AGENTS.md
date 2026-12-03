@@ -4,6 +4,14 @@ Ove upute vrijede za cijeli repozitorij.
 
 Za svaki zadatak obvezno pročitati i primjenjivati [pravila učinkovitog rada uz prioritet kvalitete](docs/rules/quality-and-efficiency.md). To su korisnikove trajne projektne upute, ne samo smjernice jedne sesije. Ne ukidaju postojeće sigurnosne, sadržajne i validacijske obveze.
 
+## Kriterij završetka
+
+- Krenuti od toga što posjetitelj treba moći napraviti na webu. Za zahvat provjeriti relevantan korisnički tok, a nakon objave ponoviti ga na javnoj domeni. Za promjene obrasca ili objave provjeriti stvarnu naslovnicu i kontaktni obrazac do slanja, uključujući `/form-tokens`, prema runbooku.
+- U predaji navesti okruženje i stvarni rezultat. Ako provjera zapne na zaštiti ili nedostupnom pristupu, pokušati drugi odobreni pristup i evidentirati preostalo kao nepotvrđeno. Uspjeh objave potvrditi tek nakon uspješne javne provjere.
+- Kod čišćenja dokumentacije jasno označiti važeći postupak i datirati povijesne zapise. Upute trebaju voditi do provjere stvarnog ishoda i sačuvati dokaze o incidentima.
+
+## Projektna ograničenja
+
 - GitHub repozitorij je jedini izvor istine. Sve izmjene moraju biti jasne, pregledive i commitane.
 - Binarne datoteke prema `.gitattributes` verzioniraju se kroz Git LFS. Prije rada u novom checkoutu izvršiti `git lfs pull`; prije pusha provjeriti LFS objekte i izuzeće izvornih ZIP-ova. Raspakirane reference ne ignorirati niti mijenjati njihove bajtove. Postupak obnove je u `docs/source-versioning-proposal.md`.
 - Codespaces je razvojno okruženje. Ne pretpostavljati produkcijske pristupe, zaporke, API ključeve, DNS, hosting ili deployment.

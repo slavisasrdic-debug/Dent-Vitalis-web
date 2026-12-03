@@ -93,12 +93,15 @@ npm run preview
 
 ## Objava na cPanel
 
-Za objavu na postojećem hostingu koristiti samo aktualni
-[cPanel runbook](docs/cpanel-migration-runbook.md) i
-[evidenciju provjera](data/migration-readiness.json). SSH nije uvjet migracije;
-SSH stage je pauziran. Potvrđen API meni nije dokaz deploya. Produkcijski paket
-koristi `npm run release:prepare:production -- --legacy-htaccess /apsolutna/putanja/.htaccess`.
-`npm run test:migration-procedure` provjerava ove zaštite bez pristupa serveru.
+Za redovne objave na postojećem hostingu koristi aktualni
+[cPanel runbook](docs/cpanel-migration-runbook.md). Status postupka u dva klika
+vodi se u [zapisu Git objave](docs/cpanel-git-deploy.md). Nakon objave provjeri
+stvarnu naslovnicu, promijenjene stranice i kontaktni obrazac do slanja na
+javnoj domeni. Javni test pokreće `npm run monitor:live -- --browser`.
+
+Povijesne provjere prve migracije opisuje
+[evidencija migracije](data/migration-readiness.json). Lokalne zaštite
+postupka provjerava `npm run test:migration-procedure`.
 
 ## Struktura
 
