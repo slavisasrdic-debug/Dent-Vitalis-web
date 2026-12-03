@@ -53,19 +53,13 @@ prisutno. Uzrok nestanka ostaje otvoren do nalaza u zapisima aktivnosti.
 
 ### Objava i čišćenje na cPanelu
 
-Redovne statične objave idu po [ZIP postupku](cpanel-zip-deploy.md).
-Agent pripremi i provjeri jedan produkcijski paket iz potvrđenog GitHub
-commita. Vlasnik učita paket u privatnu mapu, pokrene objavu prema README-u
-i prenese rezultat. Agent provede javnu provjeru prije i poslije objave
-te zabilježi rezultat. GitHub commit ili upload ZIP-a sami po sebi
-ne aktiviraju izdanje.
+Za redovne statične objave odabran je
+[Update from Remote → Deploy HEAD Commit](cpanel-git-deploy.md).
+Agent provjeri i objavi izdanje na GitHub grani `main`. Vlasnik u cPanelu
+preuzme očekivani commit i pokrene objavu. Putanja do uspješnog probnog
+izvršenja vodi se u zapisu Git objave.
 
-[Update from Remote → Deploy HEAD Commit](cpanel-git-deploy.md) ostaje
-probni postupak za objavu Git commita. cPanel je 3. prosinca zabilježio
-probni deploy `cad970c`. Preuzimanje preko **Update from Remote** još
-čeka potvrdu.
-
-1. Utvrdi aktivnu verziju, pročitaj README i manifest te evidentiraj pune
+1. Utvrdi aktivnu verziju, pročitaj manifest te evidentiraj pune
    putanje planiranih izmjena. Izradi i provjeri privatnu sigurnosnu kopiju
    zahvaćenih datoteka te provjeri da postoji aktualna kopija PHP backenda.
    Tajne konfiguracije, tokene, kolačiće i podatke pacijenata čuvaj izvan Gita.
@@ -97,8 +91,8 @@ nadzor ima vlastiti raspored.
    izdanja. Dodaj promijenjene javne stranice, ponavljanjem opcije `--path`.
    Evidentiraj oba rezultata uz commit, reviziju i lokaciju backupa.
 
-Pri objavi ZIP-a prvi korak slijedi nakon uploada i pripreme paketa, a drugi
-nakon primjene. U svakom krugu javni test provjerava naslovnicu, reviziju,
+Kod Git objave prvi korak slijedi nakon **Update from Remote**, a drugi
+nakon **Deploy HEAD Commit**. U svakom krugu javni test provjerava naslovnicu, reviziju,
 kontaktne stranice, CSRF, GCT u istoj sesiji, `no-store`, GET `/send` i
 obrazac do slanja, uz robots, sitemap i XML cjenik.
 

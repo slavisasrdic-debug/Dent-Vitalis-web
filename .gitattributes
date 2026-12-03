@@ -32,3 +32,5 @@ reference/screenshots/2026-09-07-inner/**/*.jpg filter=lfs diff=lfs merge=lfs -t
 reference/legal-hr/** -text -whitespace
 # Preserve the exact bytes of the supplied machine-readable price list.
 public/cjenici/*.xml -text
+# cPanel verifies the published bytes against the Git release manifest.
+deploy/cpanel/release/public_html/** -text

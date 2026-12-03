@@ -1,8 +1,7 @@
 # DentVitalis — ZIP objava kroz cPanel
 
-Ovo je zadani postupak za redovne parcijalne statične objave. Agent
-priprema produkcijski ZIP iz potvrđenog GitHub commita. Vlasnik ga učitava
-u privatnu mapu u cPanelu i pokreće objavu prema README-u paketa.
+Ovo je povijesni zapis postupka za ranija ZIP izdanja. Redovne
+objave idu kroz [Git Version Control u cPanelu](cpanel-git-deploy.md).
 
 ## Priprema i predaja na GitHubu
 

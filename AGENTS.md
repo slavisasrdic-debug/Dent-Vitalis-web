@@ -41,9 +41,7 @@ Ove povezane datoteke dio su obveznih projektnih uputa, ne opcionalna dokumentac
 | Git/LFS, backup ili obnova                                                           | `docs/source-versioning-proposal.md` — primijenjena odluka ima prednost pred arhiviranim prijedlogom |
 | Produkcijska objava, obnova backenda ili čišćenje na cPanelu                         | Aktualni status i pravila održavanja na vrhu `docs/cpanel-migration-runbook.md`                      |
 
-Za redovne statične objave agent priprema i provjerava jedan [produkcijski ZIP](docs/cpanel-zip-deploy.md) iz potvrđenog GitHub commita, uz početnu i novu reviziju, SHA-256 paketa i točne upute. Vlasnik učitava ZIP i pokreće objavu u cPanelu. Agent izvodi i evidentira [javne provjere prije i poslije objave](docs/cpanel-migration-runbook.md#javna-provjera-prije-i-poslije-objave). Dnevni javni nadzor ima vlastiti raspored.
-
-Za probni Git postupak kroz cPanel pročitati [zapis postavljanja i uvjete prihvata](docs/cpanel-git-deploy.md).
+Za redovne statične objave agent priprema i provjerava [Git izdanje](docs/cpanel-git-deploy.md) na `main`, uz početnu i novu reviziju te hasheve datoteka. Vlasnik u cPanelu koristi **Git Version Control → Pull or Deploy → Update from Remote → Deploy HEAD Commit**. Agent izvodi i evidentira [javne provjere prije i poslije objave](docs/cpanel-migration-runbook.md#javna-provjera-prije-i-poslije-objave). Dnevni javni nadzor ima vlastiti raspored.
 
 ## Brz i ponovljiv rad
 

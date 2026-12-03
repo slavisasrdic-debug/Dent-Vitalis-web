@@ -1,56 +1,67 @@
 # DentVitalis — Update i Deploy u cPanelu
 
-Redovne statične objave idu po [ZIP postupku](cpanel-zip-deploy.md).
-Ovaj dokument bilježi zasebnu probu objave Git commita kroz cPanel.
+Redovne objave idu kroz **cPanel → Git Version Control → Manage → Pull or Deploy**.
+Agent provjeri izdanje i pošalje commit na `main` repozitorija
+[Dent-Vitalis-web](https://github.com/slavisasrdic-debug/Dent-Vitalis-web).
+Vlasnik klikne **Update from Remote** i, kad **HEAD Commit** odgovara
+odobrenom commitu, klikne **Deploy HEAD Commit**. Agent potvrdi javnu
+reviziju, promijenjene stranice i obrazac do slanja.
 
-Ciljani postupak koristi postojeći GitHub repozitorij
-[Dent-Vitalis-web](https://github.com/slavisasrdic-debug/Dent-Vitalis-web),
-granu `main` i **Git Version Control → Manage → Pull or Deploy**. Izdanje
-se prvo preuzima klikom na **Update from Remote**, a zatim objavljuje klikom
-na **Deploy HEAD Commit**.
+## Trenutačno stanje na cPanelu
 
-## Zapis postavljanja — 3. prosinca 2026.
+Postojeći **DentVitalis Git Deploy** nalazi se u privatnoj mapi
+`/home2/dentvita/repositories/dentvitalis-deploy`. Inicijalni Git dohvat
+postavio je granu `main` na `cad970c9530445b2fc3f60c90a518c0a41d2ab1b`.
+Snimke zaslona pokazuju isti **HEAD Commit** i **Last Deployed SHA**.
+To je bila proba privatnog zapisa. Dostavljeni prikaz kartice **Pull or
+Deploy** još nema **Update from Remote**. Gumb **Update** u **Basic
+Information** sprema odabir grane i naziv repozitorija.
 
-- **DentVitalis Git Deploy** registriran je u cPanelu u privatnoj mapi
-  `/home2/dentvita/repositories/dentvitalis-deploy`.
-- Jednokratni Cron Job i [skripta povezivanja](../deploy/cpanel/prepare-checkout.sh)
-  dovukli su probni commit `cad970c9530445b2fc3f60c90a518c0a41d2ab1b` iz
-  GitHuba. cPanel je prikazao očekivani **HEAD Commit** na grani `main`.
-- **Deploy HEAD Commit** potvrđen je zapisom **Last Deployed SHA** s tim
-  commitom na dostavljenoj snimci cPanela. Probne upute obuhvaćaju samo
-  privatnu potvrdu `/home2/dentvita/releases/git-deploy-probe/rezultat.txt`.
-  Sadržaj potvrde nije zasebno pregledan.
-- **Update from Remote** nije prikazan na kartici **Pull or Deploy**. Prvi
-  dohvat kroz Cron Job potvrđuje pristup GitHubu, a dohvat kroz cPanelov
-  gumb ostaje otvoren. Postupak u dva klika još nije prihvaćen za produkciju.
+## Jednokratno postavljanje i prihvat gumba
 
-## Prihvat postupka u dva klika
+1. U **Git Version Control → Create** koristi **Clone a Repository** s
+   URL-om `https://github.com/slavisasrdic-debug/Dent-Vitalis-web.git`.
+   U polje **Repository Path** upiši `repositories/dentvitalis-pull` nakon
+   zadanog prefiksa `/home2/dentvita/`. Kao naziv upiši
+   **DentVitalis Pull Deploy**. Zadrži postojeći probni repozitorij.
+   Puni checkout trenutačno zauzima približno 150 MiB izvan Git metapodataka,
+   uz dodatni prostor ako hosting dohvaća binarne LFS datoteke. Provjeri
+   raspoloživu kvotu i ponašanje LFS-a prije punog kloniranja.
+   [cPanelov postupak za Pull Deployment](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-set-up-deployment/#set-up-pull-deployment)
+2. Otvori **Manage → Pull or Deploy** na novom repozitoriju. Agent pripremi
+   novi probni commit. Klikni **Update from Remote** i zabilježi očekivani
+   **HEAD Commit** na `main`.
+3. Klikni **Deploy HEAD Commit**. Uspješna proba traži odgovarajući
+   **Last Deployed SHA** i svjež zapis `PROBA OK` s istim Git SHA-om u
+   `/home2/dentvita/releases/git-deploy-probe/rezultat.txt`. Probni commit
+   priprema samo privatnu potvrdu. Javni manifest i produkcijske stranice
+   zadržavaju aktivnu reviziju.
 
-Dokumentirani postupak u cPanelu registrira postojeći GitHub izvor kroz
-**Clone a Repository**. Probu tog postupka izvesti u zasebnoj privatnoj
-mapi. Prije punog kloniranja provjeriti slobodan prostor i hoće li hosting
-preuzimati Git LFS sadržaj. Samo redovne datoteke u radnoj kopiji zauzimaju
-oko 150 MiB izvan Git metapodataka, a LFS sadržaj je znatno veći.
+Do potvrde na cPanelu prihvat je otvoren. Provjeri i da cPanel iz svog
+okruženja može dohvatiti javnu naslovnicu i PHP rute. Nakon ove jednokratne
+provjere za svako izdanje koristi se ista kartica **Pull or Deploy**.
 
-Prihvat zabilježiti kada vrijedi oboje:
+## Priprema produkcijskog Git izdanja
 
-1. **Update from Remote** preuzeo je novi, unaprijed poznat probni commit s
-   GitHuba, a cPanel ga prikazuje kao **HEAD Commit**.
-2. **Deploy HEAD Commit** prikazuje isti **Last Deployed SHA**, uz svjež
-   `PROBA OK` u privatnoj datoteci potvrde.
+Agent pripremi statične datoteke iz provjerenog produkcijskog builda.
+Izdanje je dio commita koji cPanel preuzima. Sadrži
+`deploy/cpanel/release/patch-manifest.json` i točno navedene datoteke u
+`deploy/cpanel/release/public_html/`. Manifest koristi `baseRevision`,
+`revision` i `publicFiles`. Za svaku datoteku navodi `path`, `operation`
+(`add` ili `replace`), `bytes` i `sha256`. Zamjena traži
+`expectedBeforeSha256` iz aktivnog izdanja, a dodavanje koristi `null`.
+Aktivnu reviziju i početne hasheve provjeri prema pouzdanoj produkcijskoj
+kopiji. U izdanje uključi novu statičnu inačicu `release-manifest.json`.
 
-U zapis unijeti datum, GitHub izvor, granu, putanju cPanel repozitorija,
-SHA probnog commita i rezultat oba koraka. Produkcijsko izdanje dobiva
-zaseban zapis i provjere iz runbooka.
+`.cpanel.yml` poziva [skriptu objave](../deploy/cpanel/deploy.sh). Kad
+commit sadrži izdanje, skripta provjerava aktivne datoteke backenda,
+javnu početnu reviziju i SHA-256 datoteka. Sprema provjeren backup pod
+`/home2/dentvita/backups/git-deploy/<commit>/` i zamjenjuje samo navedene
+statične putanje, s manifestom posljednjim. Pri padu završne provjere vraća
+zahvaćene datoteke. Status je u `/home2/dentvita/dv-deploy/status-git-deploy.txt`.
 
-## Uvjeti za buduću Git objavu
-
-Nakon prihvata oba koraka buduće izdanje mora uključiti pregledane upute za objavu
-u `.cpanel.yml`. Na cPanelu se zatim svaki put koristi **Update from Remote
-→ Deploy HEAD Commit**. Nakon svakog klika provedu se
-[provjere iz runbooka](cpanel-migration-runbook.md#javna-provjera-prije-i-poslije-objave).
-Git repozitorij ostaje u privatnom direktoriju `repositories/`, a objava
-konkretne statične revizije obuhvaća samo putanje iz njezina manifesta.
-
-[cPanel Git Version Control](https://docs.cpanel.net/cpanel/files/git-version-control/) ·
-[cPanel Git deployment](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-deployment/)
+Zadrži korijen `public_html`, aktivni `.htaccess`, `public_html/index.php`
+i privatni `application/`. Provjeri aktualnu privatnu kopiju backenda
+prije odobrenja izdanja. Agent evidentira Git commit, početnu i novu
+reviziju, lokaciju backupa i
+[javne provjere prije i poslije objave](cpanel-migration-runbook.md#javna-provjera-prije-i-poslije-objave).
