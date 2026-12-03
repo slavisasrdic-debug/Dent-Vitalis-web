@@ -68,9 +68,23 @@ još nije potvrđen. Zasebni
 
 ### Javna provjera prije i poslije objave
 
-Pokreni isti alat prije i poslije zamjene. Upiši reviziju iz produkcijskog
-manifesta za početnu provjeru te reviziju paketa za završnu. Završnoj provjeri
-dodaj promijenjene javne stranice, ponavljanjem opcije `--path`.
+Provjere se provode nakon svakog **Updatea** i svakog **Deploya**, i za
+parcijalnu statičnu izmjenu. Dnevni nadzor ima vlastiti raspored.
+
+1. **Nakon Updatea, prije Deploya.** Provjeri preuzeti commit i manifest,
+   planirane putanje te hashove prema izdanju i aktivnom stanju. Provjeri
+   dostupnost privatne sigurnosne kopije i prisutnost `public_html/index.php`,
+   aktivnog `.htaccess` i privatnog `application/`. Pokreni javnu provjeru
+   za trenutačnu produkcijsku reviziju prije odobrenja objave.
+2. **Nakon Deploya.** Provjeri završne hashove iz manifesta i prisutnost
+   istih datoteka backenda. Pokreni isti javni test s revizijom novog
+   izdanja. Dodaj promijenjene javne stranice, ponavljanjem opcije `--path`.
+   Evidentiraj oba rezultata uz commit, reviziju i lokaciju backupa.
+
+Pri objavi ZIP-a prvi korak slijedi nakon uploada i pripreme paketa, a drugi
+nakon primjene. U svakom krugu javni test provjerava naslovnicu, reviziju,
+kontaktne stranice, CSRF, GCT u istoj sesiji, `no-store`, GET `/send` i
+obrazac do slanja, uz robots, sitemap i XML cjenik.
 
 ```bash
 npm run monitor:live -- --browser --expected-revision OCEKIVANA_REVIZIJA --path /hr/cjenik
@@ -84,7 +98,7 @@ i datoteka backenda napravi u cPanelu po manifestu paketa.
 
 ### Dnevni izvještaj s GitHuba
 
-Workflow **DentVitalis production checks** sastavlja izvještaj u 08:15 po
+Workflow **DentVitalis production checks** zakazan je svaki dan u 08:15 po
 vremenu u Rijeci. Provjerava HTTPS naslovnicu, reviziju, kontaktnih pet
 jezika, sesiju obrasca, `/send` preko GET-a, robots, sitemap, XML cjenik
 i popunjavanje hrvatskog obrasca na desktopu i u mobilnom popupu. Test

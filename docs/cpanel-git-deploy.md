@@ -44,8 +44,8 @@ zaseban zapis i provjere iz runbooka.
 
 Nakon prihvata oba koraka buduće izdanje mora uključiti pregledane upute za objavu
 u `.cpanel.yml`. Na cPanelu se zatim svaki put koristi **Update from Remote
-→ Deploy HEAD Commit**. Prije produkcijske objave primijeni
-[pravila održavanja i javne provjere](cpanel-migration-runbook.md#objava-i-čišćenje-na-cpanelu).
+→ Deploy HEAD Commit**. Nakon svakog klika provedu se
+[provjere iz runbooka](cpanel-migration-runbook.md#javna-provjera-prije-i-poslije-objave).
 Git repozitorij ostaje u privatnom direktoriju `repositories/`, a objava
 konkretne statične revizije obuhvaća samo putanje iz njezina manifesta.
 

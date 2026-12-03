@@ -33,6 +33,7 @@ Ove povezane datoteke dio su obveznih projektnih uputa, ne opcionalna dokumentac
 | Produkcijska objava, obnova backenda ili čišćenje na cPanelu                         | Aktualni status i pravila održavanja na vrhu `docs/cpanel-migration-runbook.md`                      |
 
 Za Git objavu kroz cPanel dodatno pročitati [zapis postavljanja i uvjete prihvata](docs/cpanel-git-deploy.md).
+Nakon svakog Updatea i svakog Deploya izvršiti i evidentirati [provjere iz runbooka](docs/cpanel-migration-runbook.md#javna-provjera-prije-i-poslije-objave). Dnevni javni nadzor provodi se zasebno.
 
 ## Brz i ponovljiv rad
 
