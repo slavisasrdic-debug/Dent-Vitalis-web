@@ -88,13 +88,24 @@ i popunjavanje hrvatskog obrasca na desktopu i u mobilnom popupu. Test
 staje prije gumba „Pošalji”. Inbox i CRM zasebno se provjeravaju pri
 odobrenom testu dostave, kao gore.
 
-Detalji su u sažetku pokretanja na GitHubu. Izvještaj se šalje i kad neka
-provjera padne, nakon što se u GitHub Actions Secrets unesu
-`RESEND_API_KEY` (ključ za slanje), `MONITOR_MAIL_FROM` (adresa
-pošiljatelja dopuštena na tom računu) i `MONITOR_MAIL_TO` (isključivo
-adresa koju je vlasnik potvrdio). Nakon unosa pokreni workflow ručno uz
-`send_email` i potvrdi primitak maila. Ako pošiljatelj još nije spojen,
-workflow prijavljuje da dostava nije konfigurirana.
+Detalji su u sažetku pokretanja na GitHubu. Izvještaj se šalje iz potvrđenog
+Microsoft 365 sandučića natrag u isti sandučić, i kad neka provjera padne.
+Jednokratno postavljanje slanja obavlja se u Chamango Microsoft 365 računu.
+
+1. U Microsoft Entra registriraj aplikaciju koja vjeruje GitHub Actions
+   identitetu ovog repozitorija za okruženje `dentvitalis-monitor-mail`. U
+   GitHubu ograniči to okruženje na `main`. Publika je
+   `api://AzureADTokenExchange`. GitHubov nepromjenjivi identifikator
+   repozitorija za to okruženje je
+   `repo:slavisasrdic-debug@247825005/Dent-Vitalis-web@1354447547:environment:dentvitalis-monitor-mail`.
+2. U Exchange Online ovlasti aplikaciju samo za slanje iz potvrđenog
+   sandučića putem ograničene uloge `Application Mail.Send`. U GitHub
+   okruženje spremi adresu kao secret `MONITOR_MAILBOX`, a identifikatore
+   aplikacije i direktorija kao varijable `MONITOR_ENTRA_CLIENT_ID` i
+   `MONITOR_ENTRA_TENANT_ID`. GitHub koristi kratkotrajnu vjerodajnicu.
+3. Ručno pokreni workflow uz `send_email` i potvrdi primitak maila. Nakon
+   uspjelog testa postavi GitHub varijablu repozitorija
+   `MONITOR_MAIL_ENABLED` na `true` za dnevno slanje.
 
 GitHubov raspored može kasniti. U javnom repozitoriju GitHub može isključiti
 raspored nakon 60 dana bez aktivnosti. U tom slučaju ponovno ga uključi

@@ -26,6 +26,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      report: ${{ steps.inspect.outputs.report }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,18 +40,35 @@ jobs:
         continue-on-error: true
         run: npm ci && npx playwright install --with-deps chromium
       - name: Check public website and form before submission
+        id: inspect
         env:
           EXPECTED_REVISION: ${{ inputs.expected_revision }}
         run: |
-          options=(--browser --output "$RUNNER_TEMP/dentvitalis-report.txt")
+          options=(--browser)
           if [ -n "$EXPECTED_REVISION" ]; then
             options+=(--expected-revision "$EXPECTED_REVISION")
           fi
           node scripts/check-live-site.mjs "${options[@]}"
-      - name: Send the report
-        if: always() && (github.event_name == 'schedule' || inputs.send_email)
+  email:
+    needs: checks
+    if: always() && github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && vars.MONITOR_MAIL_ENABLED == 'true') || inputs.send_email)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: dentvitalis-monitor-mail
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Send the report from the configured Microsoft 365 mailbox to itself
         env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          MONITOR_MAIL_FROM: ${{ secrets.MONITOR_MAIL_FROM }}
-          MONITOR_MAIL_TO: ${{ secrets.MONITOR_MAIL_TO }}
-        run: node scripts/email-health-report.mjs "$RUNNER_TEMP/dentvitalis-report.txt"
+          MONITOR_MAILBOX: ${{ secrets.MONITOR_MAILBOX }}
+          MONITOR_ENTRA_TENANT_ID: ${{ vars.MONITOR_ENTRA_TENANT_ID }}
+          MONITOR_ENTRA_CLIENT_ID: ${{ vars.MONITOR_ENTRA_CLIENT_ID }}
+          REPORT_BASE64: ${{ needs.checks.outputs.report }}
+        run: node scripts/email-health-report.mjs

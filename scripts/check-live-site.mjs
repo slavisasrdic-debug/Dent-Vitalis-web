@@ -311,6 +311,11 @@ async function main() {
   if (values.output) await writeFile(values.output, text);
   if (process.env.GITHUB_STEP_SUMMARY)
     await appendFile(process.env.GITHUB_STEP_SUMMARY, text);
+  if (process.env.GITHUB_OUTPUT)
+    await appendFile(
+      process.env.GITHUB_OUTPUT,
+      `report=${Buffer.from(text).toString('base64')}\n`,
+    );
   if (report.status !== 'OK') process.exitCode = 1;
 }
 
